@@ -1,0 +1,2089 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VIZOR — Независимость в каждом шаге</title>
+
+    <meta name="description" content="VIZOR — концепция автономных интеллектуальных очков для помощи незрячим и слабовидящим людям в городской среде.">
+
+    <style>
+        /* ОСНОВНЫЕ НАСТРОЙКИ */
+
+        :root {
+            --background: #0A0A0A;
+            --surface: #141414;
+            --surface-light: #1D1D1D;
+            --text: #FFFFFF;
+            --muted: #A5A5A5;
+            --blue: #007AFF;
+            --border: rgba(255,255,255,0.10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        section[id] {
+            scroll-margin-top: 100px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            border-radius: 12px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1180px, 90%);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 700px;
+            font-size: 17px;
+        }
+
+        .blue {
+            color: var(--blue);
+        }
+
+        /* КНОПКИ */
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 25px;
+            border-radius: 8px;
+            background: var(--blue);
+            color: white;
+            font-weight: bold;
+            border: 1px solid var(--blue);
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #0063D1;
+            transform: translateY(-3px);
+        }
+
+        .button-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .button-outline:hover {
+            background: white;
+            color: black;
+            border-color: white;
+        }
+
+        /* ШАПКА */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10,10,10,0.88);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ЛОГОТИП */
+
+        .logo {
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #007AFF;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #D0D0D0;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            color: white;
+            border: none;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* ПЕРВЫЙ ЭКРАН */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 130px 0 70px;
+            background:
+                radial-gradient(circle at 75% 45%,
+                rgba(0,122,255,0.15), transparent 35%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--blue);
+            border: 1px solid rgba(0,122,255,0.4);
+            background: rgba(0,122,255,0.08);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 9vw, 105px);
+            line-height: 0.95;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #FFFFFF;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(21px, 3vw, 30px);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-text {
+            color: var(--muted);
+            max-width: 520px;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-height: 520px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 50px rgba(0,122,255,0.16));
+        }
+
+        /* ПРОБЛЕМА */
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .problem-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 35px;
+            border-radius: 16px;
+        }
+
+        .problem-card p {
+            color: #C0C0C0;
+            font-size: 17px;
+        }
+
+        .problem-image img {
+            width: 100%;
+            min-height: 300px;
+            object-fit: cover;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* РЕШЕНИЕ И ФУНКЦИИ */
+
+        .solution {
+            background: #101010;
+        }
+
+        .solution-intro {
+            max-width: 850px;
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            transition: 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--blue);
+        }
+
+        .feature-number {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* ТЕХНОЛОГИИ */
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .tech-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 22px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .tech-mark {
+            flex-shrink: 0;
+            width: 9px;
+            height: 9px;
+            margin-top: 8px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 12px var(--blue);
+        }
+
+        .tech-item p {
+            color: #D0D0D0;
+        }
+
+        /* ВИДЕО */
+
+        .video-section {
+            background: #101010;
+        }
+
+        .video-wrapper {
+            margin-top: 40px;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: #000;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+            max-height: 650px;
+        }
+
+        .video-caption {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* ИНТЕРАКТИВНАЯ ИГРА VIZOR */
+
+        .game-section {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(0,122,255,0.10), transparent 34%),
+                #0D0F12;
+        }
+
+        .game-shell {
+            max-width: 860px;
+            margin: 42px auto 0;
+            padding: clamp(22px, 4vw, 42px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 22px;
+            background: linear-gradient(145deg, #171B22, #101216);
+            box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+        }
+
+        .game-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            color: #A5A5A5;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .game-status {
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .game-content {
+            animation: gameFadeIn 0.45s ease both;
+        }
+
+        @keyframes gameFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-voice-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 18px;
+            color: #73B5FF;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .game-voice-label::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #007AFF;
+            box-shadow: 0 0 14px rgba(0,122,255,0.8);
+        }
+
+        .game-message {
+            margin-bottom: 28px;
+            color: #FFFFFF;
+            font-size: clamp(21px, 3vw, 29px);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .game-description {
+            max-width: 680px;
+            margin: -10px 0 26px;
+            color: #AEB6C2;
+            font-size: 15px;
+        }
+
+        .game-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .game-choice,
+        .game-start,
+        .game-replay {
+            min-height: 62px;
+            padding: 16px 20px;
+            border: 1px solid #007AFF;
+            border-radius: 12px;
+            background: #007AFF;
+            color: #FFFFFF;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.2s ease, background 0.2s ease,
+                        border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .game-choice:hover,
+        .game-start:hover,
+        .game-replay:hover {
+            transform: translateY(-2px);
+            background: #0069DF;
+            box-shadow: 0 9px 24px rgba(0,122,255,0.22);
+        }
+
+        .game-choice:focus-visible,
+        .game-start:focus-visible,
+        .game-replay:focus-visible {
+            outline: 3px solid #FFFFFF;
+            outline-offset: 3px;
+        }
+
+        .game-choice.correct {
+            background: #168A4A;
+            border-color: #31C878;
+        }
+
+        .game-choice.incorrect {
+            background: #B83232;
+            border-color: #FF6262;
+        }
+
+        .game-feedback {
+            min-height: 30px;
+            margin-top: 20px;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .game-feedback.success { color: #55D98B; }
+        .game-feedback.warning { color: #FF7777; }
+
+        .game-progress {
+            display: flex;
+            gap: 8px;
+            margin-top: 30px;
+        }
+
+        .game-progress span {
+            flex: 1;
+            height: 5px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .game-progress span.done {
+            background: #007AFF;
+            box-shadow: 0 0 12px rgba(0,122,255,0.35);
+        }
+
+        .game-note {
+            margin-top: 18px;
+            color: #8F98A5;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        @media (max-width: 600px) {
+            .game-shell {
+                padding: 22px 18px;
+                border-radius: 17px;
+            }
+
+            .game-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .game-choice,
+            .game-start,
+            .game-replay {
+                width: 100%;
+                min-height: 64px;
+                font-size: 16px;
+            }
+
+            .game-topline {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        /* МАТЕРИАЛЫ ПРОЕКТА */
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 35px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px auto 0;
+        }
+
+        .material-card {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            transition: 0.25s;
+        }
+
+        .material-card:hover {
+            transform: translateY(-4px);
+            border-color: transparent;
+        }
+
+        .material-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 0;
+            margin-bottom: 20px;
+        }
+
+        .material-card h3 {
+            margin-bottom: 18px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .material-card .button {
+            width: 100%;
+            font-size: 14px;
+            padding: 12px;
+        }
+
+        /* ЧЕРТЕЖИ И 3D-МОДЕЛИ */
+
+        .gallery {
+            background: #101010;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 24px;
+            margin-top: 45px;
+        }
+
+        /* ВИЗУАЛЬНАЯ КОНЦЕПЦИЯ — аккуратные карточки без лишних полос */
+        .gallery-item {
+            min-width: 0;
+            overflow: hidden;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(28,32,39,0.92), rgba(15,17,21,0.96));
+            box-shadow: 0 14px 36px rgba(0,0,0,0.20);
+            transition: transform 0.35s ease, border-color 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0,122,255,0.48);
+            box-shadow: 0 18px 42px rgba(0,122,255,0.10);
+        }
+
+        .gallery-item a:focus-visible {
+            outline: 2px solid rgba(0,122,255,0.85);
+            outline-offset: 3px;
+        }
+
+        .gallery-item a {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: hidden;
+            border: 0;
+            border-radius: 11px;
+            background: transparent;
+            line-height: 0;
+        }
+
+        .gallery-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: contain;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.025);
+        }
+
+        .gallery-caption {
+            min-height: 92px;
+            padding: 17px 9px 9px;
+            color: #FFFFFF;
+            font-size: 17px;
+            font-weight: 650;
+            line-height: 1.35;
+            text-align: left;
+        }
+
+        .gallery-caption::before {
+            content: "VIZOR  /  КОНЦЕПЦИЯ";
+            display: block;
+            margin-bottom: 8px;
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .gallery-caption span {
+            display: block;
+            margin-top: 7px;
+            color: #A5A5A5;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            .gallery-item {
+                padding: 10px;
+            }
+
+            .gallery-item img {
+                max-height: none;
+            }
+
+            .gallery-caption {
+                min-height: 0;
+                padding: 14px 6px 7px;
+            }
+        }
+
+        /* ДОРОЖНАЯ КАРТА */
+
+        .roadmap {
+            position: relative;
+            margin-top: 45px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .roadmap-item {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .roadmap-number {
+            color: var(--blue);
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .roadmap-item h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .roadmap-item p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* КОМАНДА */
+
+        .team {
+            background: #101010;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        .team-role {
+            color: var(--blue);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .team-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .team-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* СОЦИАЛЬНАЯ ЗНАЧИМОСТЬ */
+
+        .social-box {
+            margin-top: 35px;
+            padding: 35px;
+            border: 1px solid rgba(0,122,255,0.35);
+            border-radius: 16px;
+            background: linear-gradient(
+                120deg,
+                rgba(0,122,255,0.12),
+                rgba(0,122,255,0.02)
+            );
+        }
+
+        .social-box p {
+            color: #D0D0D0;
+            font-size: 17px;
+        }
+
+        .disclaimer {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* КОНТАКТЫ И СОТРУДНИЧЕСТВО */
+
+        .contact-box {
+            padding: 55px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 15px auto 25px;
+            max-width: 600px;
+        }
+
+        .contact-email {
+            display: inline-block;
+            color: var(--blue);
+            font-size: clamp(18px, 3vw, 25px);
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        /* ПОДВАЛ */
+
+        .footer {
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            color: white;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 20px;
+        }
+
+        .footer-contact {
+            color: var(--blue);
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .footer-contact:hover {
+            color: #FFFFFF;
+        }
+
+        /* АНИМАЦИЯ ПОЯВЛЕНИЯ И МИКРОВЗАИМОДЕЙСТВИЯ */
+
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content > * {
+            animation: heroFadeUp 0.8s ease both;
+        }
+
+        .hero-content > *:nth-child(1) { animation-delay: 0.08s; }
+        .hero-content > *:nth-child(2) { animation-delay: 0.18s; }
+        .hero-content > *:nth-child(3) { animation-delay: 0.28s; }
+        .hero-content > *:nth-child(4) { animation-delay: 0.38s; }
+        .hero-content > *:nth-child(5) { animation-delay: 0.48s; }
+
+        .hero-image {
+            animation: heroFadeUp 1s 0.25s ease both;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card,
+        .team-card,
+        .roadmap-item,
+        .tech-item,
+        .material-card {
+            transition: transform 0.3s ease, border-color 0.3s ease,
+                        background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover,
+        .team-card:hover,
+        .roadmap-item:hover,
+        .tech-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 122, 255, 0.45);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .button {
+            transition: transform 0.25s ease, background 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .button:hover {
+            box-shadow: 0 8px 25px rgba(0, 122, 255, 0.22);
+        }
+
+        .section-title {
+            text-wrap: balance;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ПЛАНШЕТЫ */
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 75px 0;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                padding: 25px 5%;
+                background: #111;
+                border-bottom: 1px solid var(--border);
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .hero-grid,
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 140px;
+            }
+
+            .hero-image {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .features-grid,
+            .materials-grid,
+            .gallery-grid,
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .materials-grid {
+                max-width: 650px;
+            }
+
+            .roadmap {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ТЕЛЕФОНЫ */
+
+        @media (max-width: 480px) {
+            .container {
+                width: 90%;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .hero h1 {
+                font-size: 58px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .button {
+                width: 100%;
+            }
+
+            .features-grid,
+            .materials-grid,
+            .gallery-grid,
+            .team-grid,
+            .roadmap {
+                grid-template-columns: 1fr;
+            }
+
+            .materials-grid {
+                max-width: 420px;
+            }
+
+            .problem-card,
+            .contact-box,
+            .social-box {
+                padding: 24px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ШАПКА -->
+
+    <header class="header">
+        <div class="container nav">
+
+            <a href="#home" class="logo">
+                <span>V</span>IZOR
+            </a>
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#problem">Проблема</a></li>
+                <li><a href="#solution">Решение</a></li>
+                <li><a href="#technology">Технологии</a></li>
+                <li><a href="#game">Мини-игра</a></li>
+                <li><a href="#materials">Материалы</a></li>
+                <li><a href="#roadmap">Разработка</a></li>
+                <li><a href="#team">Команда</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+
+        </div>
+    </header>
+
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    ИНКЛЮЗИВНЫЕ ТЕХНОЛОГИИ
+                </div>
+
+                <h1>VIZ<span>OR</span></h1>
+
+                <div class="hero-subtitle">
+                    Независимость в каждом шаге.
+                </div>
+
+                <p class="hero-text">
+                    Концепция автономных интеллектуальных очков
+                    для помощи незрячим и слабовидящим людям
+                    в городской среде.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#solution" class="button">
+                        О проекте
+                    </a>
+
+                    <a href="#materials" class="button button-outline">
+                        Материалы проекта
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="img/vizor-hero.jpg"
+                    alt="Концептуальный внешний вид очков VIZOR"
+                >
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ПРОБЛЕМА -->
+
+    <section class="section" id="problem">
+        <div class="container problem-grid">
+
+            <div>
+                <div class="section-label">01 / Проблема</div>
+
+                <h2 class="section-title">
+                    Городская среда должна быть доступна каждому.
+                </h2>
+
+                <div class="problem-card">
+                    <p>
+                        Незрячие и слабовидящие люди при самостоятельном
+                        передвижении испытывают трудности с определением
+                        местоположения пешеходных переходов, распознаванием
+                        сигналов светофоров, поиском остановочных пунктов
+                        и определением номеров общественного транспорта.
+                        Трость помогает обходить препятствия, но не
+                        рассказывает о том, что происходит вокруг.
+                    </p>
+                </div>
+            </div>
+
+            <div class="problem-image">
+                <img
+                    loading="lazy" src="img/problem.jpg"
+                    alt="Городская среда и пешеходная инфраструктура"
+                >
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- РЕШЕНИЕ И ФУНКЦИИ -->
+
+    <section class="section solution" id="solution">
+        <div class="container">
+
+            <div class="section-label">02 / Решение</div>
+
+            <h2 class="section-title">
+                Технологии, которые помогают ориентироваться.
+            </h2>
+
+            <div class="solution-intro">
+                <p class="section-description">
+                    VIZOR — интеллектуальные очки, которые анализируют
+                    окружающее пространство и передают информацию
+                    пользователю с помощью голосовых подсказок.
+                    Особенность — локальная обработка изображений
+                    без обязательного подключения к интернету.
+                </p>
+            </div>
+
+            <div class="features-grid">
+
+                <article class="feature-card">
+                    <div class="feature-number">01</div>
+                    <h3>Пешеходные переходы</h3>
+                    <p>
+                        Распознавание пешеходных переходов
+                        в окружающем пространстве.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">02</div>
+                    <h3>Сигналы светофора</h3>
+                    <p>
+                        Определение цвета сигнала светофора
+                        для пешеходов.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">03</div>
+                    <h3>Общественный транспорт</h3>
+                    <p>
+                        Поиск остановочных пунктов и распознавание
+                        номеров общественного транспорта.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">04</div>
+                    <h3>Голосовые подсказки</h3>
+                    <p>
+                        Передача информации пользователю
+                        через встроенный динамик.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">05</div>
+                    <h3>Зарядный кейс</h3>
+                    <p>
+                        Концепция зарядного кейса
+                        для питания устройства.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">06</div>
+                    <h3>Защита корпуса</h3>
+                    <p>
+                        Предусматривается защита конструкции
+                        от влаги и механических воздействий.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">07</div>
+                    <h3>Развитие возможностей</h3>
+                    <p>
+                        Перспективное развитие ИИ-агента
+                        для работы с маршрутами общественного
+                        транспорта и другими функциями.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ТЕХНОЛОГИИ -->
+
+    <section class="section" id="technology">
+        <div class="container">
+
+            <div class="section-label">03 / Технологии</div>
+
+            <h2 class="section-title">
+                Технологическая основа VIZOR.
+            </h2>
+
+            <p class="section-description">
+                Проект предусматривает использование автономных
+                вычислений, локальных моделей искусственного интеллекта
+                и доступных электронных компонентов.
+            </p>
+
+            <div class="tech-grid">
+
+                <div class="tech-item">
+                    <span class="tech-mark"></span>
+                    <p>
+                        Автономная обработка визуальной информации
+                        с использованием локальных моделей ИИ.
+                    </p>
+                </div>
+
+                <div class="tech-item">
+                    <span class="tech-mark"></span>
+                    <p>
+                        Объединение нескольких функций
+                        в одном носимом устройстве.
+                    </p>
+                </div>
+
+                <div class="tech-item">
+                    <span class="tech-mark"></span>
+                    <p>
+                        Модульная конструкция с возможностью
+                        дальнейшего расширения.
+                    </p>
+                </div>
+
+                <div class="tech-item">
+                    <span class="tech-mark"></span>
+                    <p>
+                        Адаптация алгоритмов под особенности
+                        городской инфраструктуры Беларуси.
+                    </p>
+                </div>
+
+                <div class="tech-item">
+                    <span class="tech-mark"></span>
+                    <p>
+                        Использование доступных электронных
+                        компонентов и программного обеспечения
+                        с открытым исходным кодом.
+                    </p>
+                </div>
+
+                <div class="tech-item">
+                    <span class="tech-mark"></span>
+                    <p>
+                        Корпус и отдельные элементы конструкции
+                        планируется изготавливать методом 3D-печати.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ВИДЕО -->
+
+    <section class="section video-section" id="video">
+        <div class="container">
+
+            <div class="section-label">04 / Презентация</div>
+
+            <h2 class="section-title">
+                Как мы представляем VIZOR.
+            </h2>
+
+            <p class="section-description">
+                Видеопрезентация концепции устройства,
+                его назначения и предполагаемых возможностей.
+            </p>
+
+            <div class="video-wrapper">
+                <video
+                    controls
+                    preload="metadata"
+                    poster="img/video-poster.jpg"
+                >
+                    <source
+                        src="video/vizor-promo.mp4"
+                        type="video/mp4"
+                    >
+
+                    Ваш браузер не поддерживает воспроизведение видео.
+                </video>
+            </div>
+
+            <p class="video-caption">
+                Демонстрационные материалы концепции VIZOR.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- ИНТЕРАКТИВНАЯ МИНИ-ИГРА -->
+
+    <section class="section game-section" id="game">
+        <div class="container">
+            <div class="section-label">05 / Интерактив</div>
+
+            <h2 class="section-title">Безопасный путь с VIZOR.</h2>
+
+            <p class="section-description">
+                Небольшая текстовая симуляция: принимайте решения,
+                ориентируясь только на подсказки, которые сообщает система.
+            </p>
+
+            <div class="game-shell">
+                <div class="game-topline">
+                    <span>Симулятор маршрута</span>
+                    <span class="game-status" id="gameStatus">Готовы начать</span>
+                </div>
+
+                <div id="gameContent" class="game-content" aria-live="polite">
+                    <div class="game-voice-label">Подсказка VIZOR</div>
+                    <p class="game-message">
+                        Вы надели очки VIZOR. Вы не видите экран, но слышите
+                        подсказки. Ваша цель — безопасно дойти до дома.
+                    </p>
+                    <p class="game-description">
+                        Прочитайте сообщение от очков и выберите действие.
+                        Если ответ неверный, вы сможете попробовать ещё раз.
+                    </p>
+                    <button class="game-start" id="gameStart" type="button">
+                        Начать путь
+                    </button>
+                </div>
+
+                <div class="game-feedback" id="gameFeedback" role="status" aria-live="polite"></div>
+                <div class="game-progress" id="gameProgress" aria-label="Прогресс игры">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+
+                <p class="game-note">
+                    Демонстрационная игра не заменяет реальные средства ориентирования.
+                    В жизни всегда соблюдайте сигналы светофора, правила дорожного
+                    движения и рекомендации специалистов. VIZOR — дополнительная
+                    информационная помощь, а не замена белой трости.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- МАТЕРИАЛЫ ПРОЕКТА -->
+
+    <section class="section" id="materials">
+        <div class="container">
+
+            <div class="section-label">06 / Материалы проекта</div>
+
+            <h2 class="section-title">
+                Буклет VIZOR.
+            </h2>
+
+            <p class="section-description">
+                Ознакомьтесь с буклетом проекта.
+            </p>
+
+            <div class="materials-grid">
+
+                <article class="material-card">
+
+                    <img
+                        loading="lazy" src="img/buklet-preview-1.jpg"
+                        alt="Буклет VIZOR — лицевая сторона"
+                    >
+
+                    <h3>Лицевая сторона</h3>
+
+                    <a
+                        href="docs/buklet.pdf"
+                        class="button"
+                        download
+                    >
+                        Скачать PDF
+                    </a>
+
+                </article>
+
+                <article class="material-card">
+
+                    <img
+                        loading="lazy" src="img/buklet-preview-2.jpg"
+                        alt="Буклет VIZOR — задняя сторона"
+                    >
+
+                    <h3>Задняя сторона</h3>
+
+                    <a
+                        href="docs/buklet-back.pdf"
+                        class="button"
+                        download
+                    >
+                        Скачать PDF
+                    </a>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ЧЕРТЕЖИ И 3D-МОДЕЛИ -->
+
+    <section class="section gallery" id="gallery">
+        <div class="container">
+
+            <div class="section-label">07 / Конструкция</div>
+
+            <h2 class="section-title">
+                Визуальная концепция устройства.
+            </h2>
+
+            <p class="section-description">
+                Как может выглядеть VIZOR: от внешней формы оправы
+                до предполагаемого размещения электронных компонентов.
+                Это визуальные материалы концепции, а не готовый прототип.
+            </p>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <a href="img/glasses-front.jpg" target="_blank">
+                        <img
+                            loading="lazy" src="img/glasses-front.jpg"
+                            alt="Фронтальный вид очков VIZOR"
+                        >
+                    </a>
+                    <div class="gallery-caption">
+                        Общий вид очков
+                        <span>Форма оправы и расположение основных элементов спереди.</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <a href="img/glasses-side.jpg" target="_blank">
+                        <img
+                            loading="lazy" src="img/glasses-side.jpg"
+                            alt="Вид очков VIZOR сбоку"
+                        >
+                    </a>
+                    <div class="gallery-caption">
+                        Конструкция оправы
+                        <span>Боковой профиль и предполагаемое размещение модулей в дужках.</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <a href="img/glasses-3d.jpg" target="_blank">
+                        <img
+                            loading="lazy" src="img/glasses-3d.jpg"
+                            alt="Трёхмерная модель очков VIZOR"
+                        >
+                    </a>
+                    <div class="gallery-caption">
+                        3D-модель VIZOR
+                        <span>Объёмное представление внешнего вида будущего устройства.</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <a href="img/glasses-scheme.jpg" target="_blank">
+                        <img
+                            loading="lazy" src="img/glasses-scheme.jpg"
+                            alt="Схема конструкции VIZOR"
+                        >
+                    </a>
+                    <div class="gallery-caption">
+                        Схема конструкции
+                        <span>Предварительная компоновка корпуса и внутренних элементов.</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <a href="img/electronics.jpg" target="_blank">
+                        <img
+                            loading="lazy" src="img/electronics.jpg"
+                            alt="Предполагаемое расположение электронных компонентов"
+                        >
+                    </a>
+                    <div class="gallery-caption">
+                        Электронные компоненты
+                        <span>Вариант размещения камеры, вычислительных модулей и питания.</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <a href="img/charging-case.jpg" target="_blank">
+                        <img
+                            loading="lazy" src="img/charging-case.jpg"
+                            alt="Концепция зарядного кейса"
+                        >
+                    </a>
+                    <div class="gallery-caption">
+                        Зарядный кейс
+                        <span>Концепция хранения и подзарядки очков между использованиями.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ДОРОЖНАЯ КАРТА -->
+
+    <section class="section" id="roadmap">
+        <div class="container">
+
+            <div class="section-label">08 / Разработка</div>
+
+            <h2 class="section-title">
+                Путь от концепции к прототипу.
+            </h2>
+
+            <p class="section-description">
+                Основные этапы дальнейшей реализации проекта.
+            </p>
+
+            <div class="roadmap">
+
+                <article class="roadmap-item">
+                    <div class="roadmap-number">01</div>
+                    <h3>Исследование и проектирование</h3>
+                    <p>
+                        Проработка конструкции очков,
+                        разработка 3D-модели корпуса
+                        и зарядного кейса.
+                    </p>
+                </article>
+
+                <article class="roadmap-item">
+                    <div class="roadmap-number">02</div>
+                    <h3>Создание прототипа</h3>
+                    <p>
+                        3D-печать корпуса, подключение камеры
+                        и вычислительных плат.
+                    </p>
+                </article>
+
+                <article class="roadmap-item">
+                    <div class="roadmap-number">03</div>
+                    <h3>Разработка ПО</h3>
+                    <p>
+                        Реализация алгоритмов компьютерного зрения,
+                        распознавания объектов и голосового вывода.
+                    </p>
+                </article>
+
+                <article class="roadmap-item">
+                    <div class="roadmap-number">04</div>
+                    <h3>Тестирование</h3>
+                    <p>
+                        Проверка работы системы,
+                        анализ результатов и улучшение алгоритмов.
+                    </p>
+                </article>
+
+                <article class="roadmap-item">
+                    <div class="roadmap-number">05</div>
+                    <h3>Расширение возможностей</h3>
+                    <p>
+                        Развитие зарядного кейса,
+                        автономной навигации и голосового помощника.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- СОЦИАЛЬНАЯ ЗНАЧИМОСТЬ -->
+
+    <section class="section">
+        <div class="container">
+
+            <div class="section-label">09 / Значимость</div>
+
+            <h2 class="section-title">
+                Технологии ради самостоятельности.
+            </h2>
+
+            <div class="social-box">
+                <p>
+                    Проект направлен на повышение доступности городской
+                    информации, расширение возможностей самостоятельного
+                    передвижения и поддержку социальной активности
+                    незрячих и слабовидящих людей.
+                </p>
+
+                <div class="disclaimer">
+                    VIZOR рассматривается как дополнительное
+                    информационное средство и не предназначен
+                    для замены белой трости.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- КОМАНДА -->
+
+    <section class="section team" id="team">
+        <div class="container">
+
+            <div class="section-label">10 / Команда</div>
+
+            <h2 class="section-title">
+                Над проектом работают.
+            </h2>
+
+            <p class="section-description">
+                Гродненский государственный колледж техники,
+                технологий и дизайна.
+            </p>
+
+            <div class="team-grid">
+
+                <article class="team-card">
+                    <div class="team-role">Руководитель проекта</div>
+                    <h3>Вербицкая Юлия Викторовна</h3>
+                    <p>
+                        Преподаватель Гродненского государственного
+                        колледжа техники, технологий и дизайна.
+                    </p>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-role">Автор проекта</div>
+                    <h3>Беринчик Ольга Николаевна</h3>
+                    <p>
+                        Учащаяся 3 курса, группа 42тп.
+                    </p>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-role">Автор проекта</div>
+                    <h3>Кунцевич Михаил Александрович</h3>
+                    <p>
+                        Учащийся 3 курса, группа 42тп.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ТЕКУЩИЙ СТАТУС -->
+
+    <section class="section">
+        <div class="container">
+
+            <div class="section-label">11 / Текущий статус</div>
+
+            <h2 class="section-title">
+                Проект находится на стадии концепции.
+            </h2>
+
+            <p class="section-description">
+                На текущем этапе определены концепция устройства,
+                целевая аудитория, сценарии использования и
+                предварительная архитектура: камера, вычислительный
+                модуль, локальные модели искусственного интеллекта
+                и аудиосистема. Подготовлены презентационные материалы.
+            </p>
+
+            <p class="disclaimer">
+                Действующий аппаратный прототип на данный момент
+                отсутствует. Представленные изображения отражают
+                визуальную и техническую концепцию проекта.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- СОТРУДНИЧЕСТВО И КОНТАКТЫ -->
+
+    <section class="section" id="contacts">
+        <div class="container">
+
+            <div class="contact-box">
+
+                <div class="section-label">12 / Сотрудничество</div>
+
+                <h2 class="section-title">
+                    Давайте делать город доступнее.
+                </h2>
+
+                <p>
+                    По вопросам сотрудничества, обсуждения проекта
+                    и возможных предложений можно связаться
+                    с командой VIZOR.
+                </p>
+
+                <a
+                    href="mailto:VIZORproj@gmail.com?subject=Сотрудничество%20с%20проектом%20VIZOR"
+                    class="contact-email"
+                >
+                    VIZORproj@gmail.com
+                </a>
+
+                <br>
+
+                <a
+                    href="mailto:VIZORproj@gmail.com?subject=Сотрудничество%20с%20проектом%20VIZOR"
+                    class="button"
+                >
+                    Написать нам
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ПОДВАЛ -->
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <div class="footer-logo">
+                    VIZOR
+                </div>
+
+                <p>
+                    Независимость в каждом шаге.
+                </p>
+            </div>
+
+            <div>
+                Концепция интеллектуальных очков
+                для городской среды.
+            </div>
+
+            <a
+                href="mailto:VIZORproj@gmail.com?subject=Сотрудничество%20с%20проектом%20VIZOR"
+                class="footer-contact"
+            >
+                Написать нам
+            </a>
+
+            <div>
+                © 2026 VIZOR
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- МОБИЛЬНОЕ МЕНЮ -->
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const navLinks = document.getElementById("navLinks");
+
+        menuButton.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuButton.setAttribute("aria-expanded", isOpen);
+            menuButton.textContent = isOpen ? "×" : "☰";
+        });
+
+        // Закрываем меню после перехода к разделу
+
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                navLinks.classList.remove("active");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.textContent = "☰";
+            });
+        });
+
+        // Плавное появление блоков при прокрутке страницы
+        const animatedElements = document.querySelectorAll(
+            ".section-label, .section-title, .section-description, " +
+            ".problem-card, .problem-image, .feature-card, .tech-item, " +
+            ".video-wrapper, .material-card, .gallery-item, .roadmap-item, " +
+            ".social-box, .team-card, .contact-box, .game-shell"
+        );
+
+        animatedElements.forEach(function(element, index) {
+            element.classList.add("reveal");
+            element.style.transitionDelay = (index % 3) * 90 + "ms";
+        });
+
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
+            });
+
+            animatedElements.forEach(function(element) {
+                revealObserver.observe(element);
+            });
+        } else {
+            animatedElements.forEach(function(element) {
+                element.classList.add("is-visible");
+            });
+        }
+
+        // ИГРА «БЕЗОПАСНЫЙ ПУТЬ С VIZOR»
+        const gameSteps = [
+            {
+                hint: "Впереди пешеходный переход. Дорога свободна.",
+                choices: ["Перейти дорогу", "Стоять на месте"],
+                correct: 0
+            },
+            {
+                hint: "Светофор: красный свет. Остановитесь.",
+                choices: ["Перейти дорогу", "Ждать зелёный"],
+                correct: 1
+            },
+            {
+                hint: "Зелёный свет. Можно переходить.",
+                choices: ["Ждать", "Перейти дорогу"],
+                correct: 1
+            },
+            {
+                hint: "Автобус 23 подъехал к остановке. Это ваш маршрут.",
+                choices: ["Сесть в автобус", "Пропустить автобус"],
+                correct: 0
+            }
+        ];
+
+        let currentStep = 0;
+        let gameLocked = false;
+
+        const gameContent = document.getElementById("gameContent");
+        const gameStatus = document.getElementById("gameStatus");
+        const gameFeedback = document.getElementById("gameFeedback");
+        const gameProgress = document.getElementById("gameProgress");
+
+        function updateGameProgress() {
+            const segments = gameProgress.querySelectorAll("span");
+            segments.forEach(function(segment, index) {
+                segment.classList.toggle("done", index < currentStep);
+            });
+        }
+
+        function showGameStep() {
+            const step = gameSteps[currentStep];
+            gameLocked = false;
+            gameStatus.textContent = "Шаг " + (currentStep + 1) + " из 4";
+            gameFeedback.textContent = "";
+            gameFeedback.className = "game-feedback";
+            gameContent.innerHTML = `
+                <div class="game-voice-label">Подсказка VIZOR</div>
+                <p class="game-message">${step.hint}</p>
+                <p class="game-description">Какое действие вы выберете?</p>
+                <div class="game-actions">
+                    ${step.choices.map(function(choice, index) {
+                        return `<button class="game-choice" type="button" data-choice="${index}">${choice}</button>`;
+                    }).join("")}
+                </div>
+            `;
+            gameContent.classList.remove("game-content");
+            void gameContent.offsetWidth;
+            gameContent.classList.add("game-content");
+
+            gameContent.querySelectorAll(".game-choice").forEach(function(button) {
+                button.addEventListener("click", function() {
+                    chooseGameAction(Number(button.dataset.choice), button);
+                });
+            });
+            updateGameProgress();
+        }
+
+        function chooseGameAction(choiceIndex, selectedButton) {
+            if (gameLocked) return;
+
+            const step = gameSteps[currentStep];
+            const buttons = gameContent.querySelectorAll(".game-choice");
+
+            if (choiceIndex === step.correct) {
+                gameLocked = true;
+                selectedButton.classList.add("correct");
+                gameFeedback.textContent = "Верно. Идём дальше";
+                gameFeedback.className = "game-feedback success";
+
+                window.setTimeout(function() {
+                    currentStep += 1;
+                    if (currentStep >= gameSteps.length) {
+                        showGameFinish();
+                    } else {
+                        showGameStep();
+                    }
+                }, 650);
+            } else {
+                gameLocked = true;
+                selectedButton.classList.add("incorrect");
+                gameFeedback.textContent = "Внимание! Остановитесь. Попробуйте снова";
+                gameFeedback.className = "game-feedback warning";
+
+                window.setTimeout(function() {
+                    selectedButton.classList.remove("incorrect");
+                    gameLocked = false;
+                    gameFeedback.textContent = "";
+                    gameFeedback.className = "game-feedback";
+                }, 500);
+            }
+        }
+
+        function showGameFinish() {
+            gameStatus.textContent = "Маршрут завершён";
+            gameFeedback.textContent = "";
+            gameFeedback.className = "game-feedback";
+            updateGameProgress();
+            gameContent.innerHTML = `
+                <div class="game-voice-label">Сообщение VIZOR</div>
+                <p class="game-message">Вы дома! VIZOR помог вам безопасно добраться.</p>
+                <p class="game-description">Вы прошли все четыре ситуации и завершили маршрут.</p>
+                <button class="game-replay" id="gameReplay" type="button">Пройти ещё раз</button>
+            `;
+            gameContent.classList.remove("game-content");
+            void gameContent.offsetWidth;
+            gameContent.classList.add("game-content");
+            document.getElementById("gameReplay").addEventListener("click", resetGame);
+        }
+
+        function resetGame() {
+            currentStep = 0;
+            gameStatus.textContent = "Готовы начать";
+            gameFeedback.textContent = "";
+            gameFeedback.className = "game-feedback";
+            gameProgress.querySelectorAll("span").forEach(function(segment) {
+                segment.classList.remove("done");
+            });
+            gameContent.innerHTML = `
+                <div class="game-voice-label">Подсказка VIZOR</div>
+                <p class="game-message">
+                    Вы надели очки VIZOR. Вы не видите экран, но слышите
+                    подсказки. Ваша цель — безопасно дойти до дома.
+                </p>
+                <p class="game-description">
+                    Прочитайте сообщение от очков и выберите действие.
+                    Если ответ неверный, вы сможете попробовать ещё раз.
+                </p>
+                <button class="game-start" id="gameStart" type="button">Начать путь</button>
+            `;
+            gameContent.classList.remove("game-content");
+            void gameContent.offsetWidth;
+            gameContent.classList.add("game-content");
+            document.getElementById("gameStart").addEventListener("click", showGameStep);
+        }
+
+        document.getElementById("gameStart").addEventListener("click", showGameStep);
+
+    </script>
+
+
+</body>
+</html>
