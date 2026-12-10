@@ -333,7 +333,7 @@
             height: auto;
             object-fit: contain;
             display: block;
-            transform: translateX(-60px) scale(1.15);
+            transform: translateX(-100px) scale(1.15);
         }
 
         /* ПРОБЛЕМА */
@@ -1297,6 +1297,63 @@
         html[data-theme="light"] .vizor-crossing-topline {
             color: #FFFFFF;
         }
+
+        /* Адаптация первого экрана для телефонов */
+@media (max-width: 768px) {
+    .hero {
+        min-height: auto;
+        padding: 115px 0 45px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        overflow: hidden;
+    }
+
+    .hero-image img {
+        display: block;
+        width: 130%;
+        max-width: none;
+        max-height: none;
+        height: auto;
+        margin-left: -15%;
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 105px;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+    .hero-subtitle {
+        font-size: 22px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .hero-image img {
+        width: 125%;
+        margin-left: -12.5%;
+    }
+}
 
 </style>
 </head>
