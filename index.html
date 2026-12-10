@@ -445,175 +445,80 @@
             margin-top: 15px;
         }
 
-        /* ИГРА «НАЙДИ ПЕРЕХОД» — технический чертёж */
+        /* ИГРА-КАПЧА VIZOR: ТРИ УРОВНЯ */
         .vizor-crossing-section {
-            background: #0A192F;
-            color: #FFFFFF;
+            --captcha-bg: #0A192F;
+            background-color: var(--captcha-bg);
+            background-image:
+                linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+            color: #fff;
             position: relative;
+            overflow: hidden;
         }
-
         .vizor-crossing-shell {
-            width: min(100%, 900px);
+            width: min(100%, 980px);
             margin: 42px auto 0;
-            padding: clamp(18px, 3.5vw, 32px);
-            border: 1px solid rgba(255,255,255,0.35);
-            border-radius: 4px;
-            background: #0A192F;
+            padding: clamp(18px, 3.5vw, 34px);
+            border: 1px solid rgba(255,255,255,.42);
+            background: rgba(5,18,38,.94);
             position: relative;
+            box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 18px 55px rgba(0,0,0,.24);
         }
-
         .vizor-crossing-shell::before,
         .vizor-crossing-shell::after {
-            content: "";
-            position: absolute;
-            width: 22px;
-            height: 22px;
-            border-color: rgba(255,255,255,0.65);
-            pointer-events: none;
+            content: ""; position: absolute; width: 25px; height: 25px;
+            pointer-events: none; z-index: 3;
         }
-
-        .vizor-crossing-shell::before {
-            top: 8px;
-            left: 8px;
-            border-top: 1px solid;
-            border-left: 1px solid;
-        }
-
-        .vizor-crossing-shell::after {
-            right: 8px;
-            bottom: 8px;
-            border-right: 1px solid;
-            border-bottom: 1px solid;
-        }
-
+        .vizor-crossing-shell::before { top: 7px; left: 7px; border-top: 2px solid #fff; border-left: 2px solid #fff; }
+        .vizor-crossing-shell::after { right: 7px; bottom: 7px; border-right: 2px solid #FF5364; border-bottom: 2px solid #FF5364; }
         .vizor-crossing-topline {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-            color: rgba(255,255,255,0.65);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.3px;
-            text-transform: uppercase;
+            display:flex; justify-content:space-between; align-items:center; gap:12px;
+            margin-bottom:20px; color:rgba(255,255,255,.68); font-size:11px;
+            font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
         }
-
-        .vizor-crossing-status {
-            color: #FFFFFF;
-            letter-spacing: 0.4px;
+        .vizor-crossing-status { color:#8FE7FF; text-align:right; }
+        .captcha-level-kicker { color:#FF5364; font-size:12px; font-weight:800; letter-spacing:2px; margin-bottom:9px; }
+        .crossing-game-title { margin:0 0 10px; color:#fff; font-size:clamp(21px,3.5vw,34px); line-height:1.2; letter-spacing:1px; text-transform:uppercase; }
+        .crossing-game-subtitle { margin:0 0 23px; color:rgba(255,255,255,.7); font-size:14px; line-height:1.6; }
+        .captcha-progress-line { height:3px; background:rgba(255,255,255,.14); margin:0 0 22px; overflow:hidden; }
+        .captcha-progress-fill { width:0; height:100%; background:#65D9FF; transition:width .25s ease; }
+        .captcha-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+        .captcha-tile {
+            appearance:none; position:relative; display:block; width:100%; aspect-ratio:1/1;
+            padding:0; overflow:hidden; cursor:pointer; border:1px solid rgba(255,255,255,.62);
+            border-radius:0; background:#102642; line-height:0; transition:border-color .18s, box-shadow .18s, transform .18s;
         }
-
-        .crossing-game-title {
-            margin-bottom: 8px;
-            color: #FFFFFF;
-            font-size: clamp(22px, 4vw, 34px);
-            line-height: 1.2;
-            letter-spacing: 1.5px;
-        }
-
-        .crossing-game-subtitle {
-            margin-bottom: 24px;
-            color: rgba(255,255,255,0.72);
-            font-size: 16px;
-        }
-
-        .crossing-photo-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.55);
-            background: #071326;
-            line-height: 0;
-        }
-
-        .crossing-photo-wrap img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            max-height: none;
-            object-fit: cover;
-            /* Кадрирование выбранного фото: оставляем нижнюю часть с зеброй. */
-            object-position: center bottom;
-            border-radius: 0;
-        }
-
-        /* ПРАВИЛЬНАЯ ЗОНА ДЛЯ ВЫБРАННОЙ ФОТОГРАФИИ PEXELS:
-           Фото вертикальное, показано в горизонтальном окне с кадрированием снизу.
-           Зебра находится в нижней части кадра; координаты указаны в процентах. */
-        .crossing-hit-area {
-            position: absolute;
-            left: 0%;
-            top: 64%;
-            width: 100%;
-            height: 36%;
-            z-index: 2;
-            background: transparent;
-            border: 1px solid transparent;
-            cursor: crosshair;
-        }
-
-        .crossing-hit-area:focus-visible {
-            outline: 2px dashed rgba(255,255,255,0.9);
-            outline-offset: 2px;
-        }
-
-        .crossing-feedback {
-            margin-top: 18px;
-            padding: 18px 20px;
-            border: 1px solid rgba(255,255,255,0.45);
-            color: #FFFFFF;
-            font-size: 16px;
-            line-height: 1.55;
-        }
-
-        .crossing-feedback.success {
-            border-color: #45D483;
-            color: #45D483;
-        }
-
-        .crossing-feedback.error {
-            border-color: #FF5B65;
-            color: #FF5B65;
-        }
-
-        .crossing-replay {
-            margin-top: 18px;
-            min-height: 48px;
-            padding: 12px 22px;
-            border: 1px solid rgba(255,255,255,0.8);
-            border-radius: 0;
-            background: transparent;
-            color: #FFFFFF;
-            font: inherit;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .crossing-replay:hover {
-            background: #FFFFFF;
-            color: #0A192F;
-        }
-
-        .crossing-replay[hidden],
-        .crossing-feedback[hidden],
-        .crossing-photo-wrap[hidden] {
-            display: none !important;
-        }
-
-        @media (max-width: 600px) {
-            .vizor-crossing-shell { padding: 16px; }
-            .vizor-crossing-topline {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 5px;
-            }
-            .crossing-photo-wrap img { min-height: 0; }
-        }
+        .captcha-tile::before,.captcha-tile::after { content:""; position:absolute; z-index:2; width:11px; height:11px; pointer-events:none; }
+        .captcha-tile::before { left:4px; top:4px; border-left:1px solid rgba(255,255,255,.9); border-top:1px solid rgba(255,255,255,.9); }
+        .captcha-tile::after { right:4px; bottom:4px; border-right:1px solid rgba(255,255,255,.9); border-bottom:1px solid rgba(255,255,255,.9); }
+        .captcha-tile img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .25s, filter .2s; }
+        .captcha-tile:hover { border-color:#8FE7FF; box-shadow:0 0 0 2px rgba(143,231,255,.2),0 0 18px rgba(75,198,255,.2); transform:translateY(-2px); }
+        .captcha-tile:hover img { transform:scale(1.035); }
+        .captcha-tile.is-selected { border:3px solid #54DFA0; box-shadow:0 0 0 2px rgba(84,223,160,.18),0 0 18px rgba(84,223,160,.24); cursor:default; }
+        .captcha-tile.is-selected::before,.captcha-tile.is-selected::after { border-color:#54DFA0; }
+        .captcha-tile.is-selected img { filter:brightness(.72); }
+        .captcha-tile.is-selected .captcha-check { display:flex; }
+        .captcha-check { display:none; position:absolute; inset:0; z-index:3; align-items:center; justify-content:center; color:#fff; font-size:clamp(24px,5vw,42px); font-weight:900; text-shadow:0 2px 8px #001; }
+        .captcha-tile:focus-visible { outline:2px dashed #8FE7FF; outline-offset:3px; }
+        .captcha-tile.is-wrong { border-color:#FF5364; box-shadow:0 0 0 3px rgba(255,83,100,.28),0 0 22px rgba(255,83,100,.55); animation:captcha-flash .28s ease 2; }
+        .captcha-feedback { min-height:27px; margin-top:18px; padding:12px 14px; border:1px solid rgba(255,255,255,.22); color:rgba(255,255,255,.78); font-size:13px; line-height:1.5; text-transform:uppercase; letter-spacing:.5px; }
+        .captcha-feedback.error { color:#FF6573; border-color:#FF5364; animation:captcha-flash .28s ease 2; }
+        .captcha-feedback.success { color:#65E6A8; border-color:#54DFA0; }
+        @keyframes captcha-flash { 0%,100%{background:transparent} 50%{background:rgba(255,55,75,.18)} }
+        .captcha-next,.captcha-restart { display:inline-flex; align-items:center; justify-content:center; margin-top:18px; min-height:48px; padding:12px 22px; border:1px solid #8FE7FF; border-radius:0; background:transparent; color:#fff; font:inherit; font-size:12px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; cursor:pointer; transition:background .2s,color .2s,box-shadow .2s; }
+        .captcha-next:hover,.captcha-restart:hover { background:#8FE7FF; color:#0A192F; box-shadow:0 0 20px rgba(143,231,255,.25); }
+        .captcha-next[hidden],.captcha-feedback[hidden],.captcha-grid[hidden],.captcha-final[hidden] { display:none!important; }
+        .captcha-final { padding:clamp(25px,5vw,55px) 10px; text-align:center; border:1px solid rgba(143,231,255,.65); background-image:linear-gradient(rgba(143,231,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,231,255,.06) 1px,transparent 1px); background-size:24px 24px; }
+        .captcha-final-mark { color:#65E6A8; font-size:12px; font-weight:800; letter-spacing:3px; margin-bottom:18px; }
+        .captcha-final h3 { margin:0 auto 18px; max-width:700px; color:#fff; font-size:clamp(25px,5vw,46px); line-height:1.15; letter-spacing:1px; }
+        .captcha-final p { max-width:650px; margin:0 auto; color:rgba(255,255,255,.8); line-height:1.8; font-size:15px; }
+        .captcha-final-time { display:block; margin:15px 0; color:#8FE7FF; font-size:clamp(30px,6vw,48px); font-weight:900; }
+        .captcha-final .captcha-restart { margin-top:28px; }
+        @media(max-width:600px) { .vizor-crossing-shell{padding:16px} .vizor-crossing-topline{align-items:flex-start;flex-direction:column} .vizor-crossing-status{text-align:left} .captcha-grid{gap:7px} }
 
         /* МАТЕРИАЛЫ ПРОЕКТА */
 
@@ -1707,52 +1612,31 @@
     </section>
 
 
-    <!-- ИГРА «НАЙДИ ПЕРЕХОД» -->
+    <!-- МНОГОУРОВНЕВАЯ КАПЧА VIZOR: НАСТРОЙКА ФОТОГРАФИЙ И ПРАВИЛЬНЫХ КВАДРАТОВ — ВНИЗУ В JAVASCRIPT -->
     <section class="section vizor-crossing-section" id="game">
         <div class="container">
             <div class="section-label">05 / Интерактив</div>
-
-            <div class="vizor-crossing-shell">
+            <div class="vizor-crossing-shell" id="vizorCaptcha">
                 <div class="vizor-crossing-topline">
-                    <span>VIZOR / Проверка распознавания</span>
-                    <span class="vizor-crossing-status" id="vizorGameStatus">Ожидание действия</span>
+                    <span>VIZOR / МОДУЛЬ КОМПЬЮТЕРНОГО ЗРЕНИЯ</span>
+                    <span class="vizor-crossing-status" id="vizorGameStatus">СИСТЕМА ГОТОВА</span>
                 </div>
-
-                <h2 class="crossing-game-title">ПРОВЕРЬ СЕБЯ: НАЙДИ ПЕРЕХОД</h2>
-                <p class="crossing-game-subtitle">Сможешь быстрее, чем VIZOR?</p>
-
-                <div class="crossing-photo-wrap" id="crossingPhotoWrap">
-                    <!-- Скачайте выбранное фото Pexels, сохраните его как img/city-street.jpg.
-                         Страница фото: https://www.pexels.com/photo/street-zebra-crossing-8458061/ -->
-                    <img
-                        id="crossingStreetImage"
-                        src="img/city-street.jpg"
-                        alt="Городская улица с пешеходным переходом"
-                    >
-
-                    <!-- ПРОЗРАЧНАЯ ЗОНА КЛИКА.
-                         ЕЁ КООРДИНАТЫ НАСТРАИВАЮТСЯ В CSS:
-                         Для этой фотографии зона уже настроена: left: 0%; top: 64%; width: 100%; height: 36%. -->
-                    <div
-                        class="crossing-hit-area"
-                        id="crossingHitArea"
-                        role="button"
-                        tabindex="0"
-                        aria-label="Выбрать область пешеходного перехода"
-                    ></div>
+                <div id="captchaGame">
+                    <div class="captcha-level-kicker" id="captchaLevelKicker">ЗАДАНИЕ 01 / 03</div>
+                    <h2 class="crossing-game-title" id="captchaTitle">УРОВЕНЬ 1: НАЙДИ ПЕШЕХОДНЫЕ ПЕРЕХОДЫ</h2>
+                    <p class="crossing-game-subtitle" id="captchaInstruction">Выбери все изображения, на которых есть пешеходный переход.</p>
+                    <div class="captcha-progress-line"><div class="captcha-progress-fill" id="captchaProgress"></div></div>
+                    <div class="captcha-grid" id="captchaGrid" aria-label="Сетка изображений капчи"></div>
+                    <div class="captcha-feedback" id="captchaFeedback" role="status" aria-live="polite">ОЖИДАНИЕ ВЫБОРА / ОТМЕТЬ ВСЕ ПОДХОДЯЩИЕ КВАДРАТЫ</div>
+                    <button class="captcha-next" id="captchaNext" type="button" hidden>СЛЕДУЮЩИЙ УРОВЕНЬ</button>
                 </div>
-
-                <div class="crossing-feedback success" id="crossingSuccess" role="status" aria-live="polite" hidden>
-                    Отлично! VIZOR распознал это за 0.05 секунды. Без интернета. Без рук.
+                <div class="captcha-final" id="captchaFinal" hidden>
+                    <div class="captcha-final-mark">VIZOR / SYSTEM DIAGNOSTICS / COMPLETE</div>
+                    <h3>СИСТЕМА VIZOR: ТЕСТ ПРОЙДЕН</h3>
+                    <span class="captcha-final-time" id="captchaFinalTime">0.00 СЕК.</span>
+                    <p>Вы справились за <strong id="captchaFinalSeconds">0.00</strong> сек. VIZOR распознает объекты в реальном времени за 0.05 сек. Без интернета.</p>
+                    <button class="captcha-restart" id="captchaRestart" type="button">ПРОЙТИ ЕЩЁ РАЗ</button>
                 </div>
-
-                <div class="crossing-feedback error" id="crossingError" role="alert" hidden>
-                    VIZOR видит лучше! Попробуй еще раз
-                </div>
-
-                <button class="crossing-replay" id="vizorGameReplay" type="button" hidden>
-                    Пройти еще раз
-                </button>
             </div>
         </div>
     </section>
@@ -2271,77 +2155,224 @@
             });
         }
 
-        // VIZOR: игра «Найди переход»
-        (function initFindTheCrossingGame() {
-            const photoWrap = document.getElementById("crossingPhotoWrap");
-            const hitArea = document.getElementById("crossingHitArea");
-            const successMessage = document.getElementById("crossingSuccess");
-            const errorMessage = document.getElementById("crossingError");
-            const replayButton = document.getElementById("vizorGameReplay");
-            const statusLabel = document.getElementById("vizorGameStatus");
+        // VIZOR: МНОГОУРОВНЕВАЯ КАПЧА (3 УРОВНЯ)
+        (function initVizorCaptcha() {
+            const grid = document.getElementById("captchaGrid");
+            const title = document.getElementById("captchaTitle");
+            const kicker = document.getElementById("captchaLevelKicker");
+            const instruction = document.getElementById("captchaInstruction");
+            const feedback = document.getElementById("captchaFeedback");
+            const nextButton = document.getElementById("captchaNext");
+            const status = document.getElementById("vizorGameStatus");
+            const progress = document.getElementById("captchaProgress");
+            const gamePanel = document.getElementById("captchaGame");
+            const finalPanel = document.getElementById("captchaFinal");
+            const finalTime = document.getElementById("captchaFinalTime");
+            const finalSeconds = document.getElementById("captchaFinalSeconds");
+            const restartButton = document.getElementById("captchaRestart");
+            if (!grid || !title || !nextButton || !finalPanel) return;
 
-            if (!photoWrap || !hitArea || !successMessage || !errorMessage || !replayButton) {
-                return;
-            }
+            /*
+             * ФОТОГРАФИИ ДЛЯ КАПЧИ VIZOR
+             * Все файлы положить в папку img/captcha/ рядом с index.html.
+             * В каждом уровне 9 фотографий: индексы идут слева направо, сверху вниз.
+             * Правильные позиции отмечены в correctIndices (нумерация с нуля).
+             * Уровень 1: правильные фото — level1-crosswalk-1.jpg, -2.jpg, -3.jpg (позиции 2, 5, 8).
+             * Уровень 2: правильные фото — level2-traffic-light-1.jpg, -2.jpg, -3.jpg (позиции 1, 4, 9).
+             * Уровень 3: правильные фото — level3-bus-1.jpg, -2.jpg, -3.jpg (позиции 3, 6, 7).
+             * Остальные файлы — отвлекающие городские фотографии без искомого объекта.
+             */
+            const levels = [
+                {
+                    title: "УРОВЕНЬ 1: НАЙДИ ПЕШЕХОДНЫЕ ПЕРЕХОДЫ",
+                    instruction: "Выбери все изображения, на которых есть пешеходный переход.",
+                    correctIndices: [1, 4, 7],
+                    images: [
+                        "img/captcha/level1-city-1.jpg",
+                        "img/captcha/level1-crosswalk-1.jpg",
+                        "img/captcha/level1-city-2.jpg",
+                        "img/captcha/level1-city-3.jpg",
+                        "img/captcha/level1-crosswalk-2.jpg",
+                        "img/captcha/level1-city-4.jpg",
+                        "img/captcha/level1-city-5.jpg",
+                        "img/captcha/level1-crosswalk-3.jpg",
+                        "img/captcha/level1-city-6.jpg"
+                    ]
+                },
+                {
+                    title: "УРОВЕНЬ 2: НАЙДИ СВЕТОФОРЫ",
+                    instruction: "Выбери все изображения, на которых виден светофор.",
+                    correctIndices: [0, 3, 8],
+                    images: [
+                        "img/captcha/level2-traffic-light-1.jpg",
+                        "img/captcha/level2-city-1.jpg",
+                        "img/captcha/level2-city-2.jpg",
+                        "img/captcha/level2-traffic-light-2.jpg",
+                        "img/captcha/level2-city-3.jpg",
+                        "img/captcha/level2-city-4.jpg",
+                        "img/captcha/level2-city-5.jpg",
+                        "img/captcha/level2-city-6.jpg",
+                        "img/captcha/level2-traffic-light-3.jpg"
+                    ]
+                },
+                {
+                    title: "УРОВЕНЬ 3: НАЙДИ АВТОБУСЫ",
+                    instruction: "Выбери все изображения, на которых есть автобус.",
+                    correctIndices: [2, 5, 6],
+                    images: [
+                        "img/captcha/level3-city-1.jpg",
+                        "img/captcha/level3-city-2.jpg",
+                        "img/captcha/level3-bus-1.jpg",
+                        "img/captcha/level3-city-3.jpg",
+                        "img/captcha/level3-city-4.jpg",
+                        "img/captcha/level3-bus-2.jpg",
+                        "img/captcha/level3-bus-3.jpg",
+                        "img/captcha/level3-city-5.jpg",
+                        "img/captcha/level3-city-6.jpg"
+                    ]
+                }
+            ];
 
-            let errorTimer = null;
+            let levelIndex = 0;
+            let selected = new Set();
             let completed = false;
+            let startedAt = 0;
+            let errorTimer = null;
+            let hasStarted = false;
 
-            function hideError() {
-                errorMessage.hidden = true;
+            function showFeedback(message, type) {
+                feedback.textContent = message;
+                feedback.className = "captcha-feedback" + (type ? " " + type : "");
+            }
+
+            function clearErrorTimer() {
                 if (errorTimer !== null) {
-                    clearTimeout(errorTimer);
+                    window.clearTimeout(errorTimer);
                     errorTimer = null;
                 }
             }
 
-            function handleWrongAnswer() {
-                if (completed) return;
-
-                errorMessage.hidden = false;
-                errorTimer = window.setTimeout(function() {
-                    errorMessage.hidden = true;
+            function handleWrongChoice() {
+                feedback.textContent = "ОШИБКА: VIZOR ВИДИТ ЛУЧШЕ. ПОПРОБУЙ СНОВА";
+                feedback.className = "captcha-feedback error";
+                status.textContent = "ОБНАРУЖЕНА ОШИБКА";
+                clearErrorTimer();
+                errorTimer = window.setTimeout(function () {
+                    if (!completed) showFeedback("ОТМЕТЬ ВСЕ ПОДХОДЯЩИЕ КВАДРАТЫ", "");
+                    status.textContent = "АНАЛИЗ ИЗОБРАЖЕНИЙ";
                     errorTimer = null;
-                }, 2000);
+                }, 1600);
             }
 
-            function handleCorrectAnswer() {
-                if (completed) return;
-
-                completed = true;
-                hideError();
-                photoWrap.hidden = true;
-                successMessage.hidden = false;
-                replayButton.hidden = false;
-                statusLabel.textContent = "Распознавание завершено";
+            function updateProgress() {
+                const total = levels[levelIndex].correctIndices.length;
+                progress.style.width = (selected.size / total * 100) + "%";
             }
 
-            function resetGame() {
+            function renderLevel() {
+                const level = levels[levelIndex];
+                selected = new Set();
                 completed = false;
-                hideError();
-                photoWrap.hidden = false;
-                successMessage.hidden = true;
-                replayButton.hidden = true;
-                statusLabel.textContent = "Ожидание действия";
+                clearErrorTimer();
+                kicker.textContent = "ЗАДАНИЕ " + String(levelIndex + 1).padStart(2, "0") + " / 03";
+                title.textContent = level.title;
+                instruction.textContent = level.instruction;
+                status.textContent = "АНАЛИЗ ИЗОБРАЖЕНИЙ";
+                showFeedback("ОТМЕТЬ ВСЕ ПОДХОДЯЩИЕ КВАДРАТЫ", "");
+                nextButton.hidden = true;
+                progress.style.width = "0%";
+                grid.innerHTML = "";
+
+                level.images.forEach(function (imageUrl, index) {
+                    const tile = document.createElement("button");
+                    tile.type = "button";
+                    tile.className = "captcha-tile";
+                    tile.setAttribute("aria-label", "Изображение " + (index + 1));
+                    const image = document.createElement("img");
+                    image.src = imageUrl;
+                    image.alt = "Городская сцена " + (index + 1);
+                    image.loading = "lazy";
+                    image.addEventListener("error", function () {
+                        image.alt = "Не найден файл: " + imageUrl;
+                        tile.style.background = "linear-gradient(135deg,#102642,#1b3658)";
+                        tile.style.lineHeight = "1.4";
+                        tile.title = "Добавь изображение: " + imageUrl;
+                    });
+                    const check = document.createElement("span");
+                    check.className = "captcha-check";
+                    check.setAttribute("aria-hidden", "true");
+                    check.textContent = "✓";
+                    tile.appendChild(image);
+                    tile.appendChild(check);
+                    tile.addEventListener("click", function () { chooseTile(index, tile); });
+                    grid.appendChild(tile);
+                });
             }
 
-            hitArea.addEventListener("click", handleCorrectAnswer);
+            function chooseTile(index, tile) {
+                if (completed || selected.has(index)) return;
+                if (!hasStarted) {
+                    startedAt = performance.now();
+                    hasStarted = true;
+                }
+                const correct = levels[levelIndex].correctIndices;
+                if (!correct.includes(index)) {
+                    handleWrongChoice();
+                    tile.classList.remove("is-wrong");
+                    void tile.offsetWidth;
+                    tile.classList.add("is-wrong");
+                    window.setTimeout(function () { tile.classList.remove("is-wrong"); }, 650);
+                    return;
+                }
 
-            hitArea.addEventListener("keydown", function(event) {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    handleCorrectAnswer();
+                clearErrorTimer();
+                selected.add(index);
+                tile.classList.add("is-selected");
+                tile.disabled = true;
+                tile.setAttribute("aria-pressed", "true");
+                updateProgress();
+
+                if (selected.size === correct.length) {
+                    completed = true;
+                    showFeedback("УРОВЕНЬ ПРОЙДЕН / ВСЕ ЦЕЛИ ОБНАРУЖЕНЫ", "success");
+                    status.textContent = "УРОВЕНЬ " + (levelIndex + 1) + " ЗАВЕРШЁН";
+                    if (levelIndex < levels.length - 1) {
+                        nextButton.textContent = "СЛЕДУЮЩИЙ УРОВЕНЬ";
+                    } else {
+                        nextButton.textContent = "ЗАВЕРШИТЬ ТЕСТ";
+                    }
+                    nextButton.hidden = false;
+                } else {
+                    showFeedback("ЦЕЛЬ ОБНАРУЖЕНА / НАЙДЕНО: " + selected.size + " ИЗ " + correct.length, "success");
+                    status.textContent = "ЦЕЛИ: " + selected.size + " / " + correct.length;
+                }
+            }
+
+            nextButton.addEventListener("click", function () {
+                if (!completed) return;
+                if (levelIndex < levels.length - 1) {
+                    levelIndex += 1;
+                    renderLevel();
+                } else {
+                    const seconds = Math.max(0, (performance.now() - startedAt) / 1000).toFixed(2);
+                    gamePanel.hidden = true;
+                    finalPanel.hidden = false;
+                    finalTime.textContent = seconds + " СЕК.";
+                    finalSeconds.textContent = seconds;
+                    status.textContent = "ТЕСТ УСПЕШНО ЗАВЕРШЁН";
                 }
             });
 
-            // Любой клик по фотографии вне прозрачной правильной зоны считается ошибкой.
-            photoWrap.addEventListener("click", function(event) {
-                if (event.target !== hitArea && !completed) {
-                    handleWrongAnswer();
-                }
+            restartButton.addEventListener("click", function () {
+                levelIndex = 0;
+                hasStarted = false;
+                startedAt = 0;
+                finalPanel.hidden = true;
+                gamePanel.hidden = false;
+                renderLevel();
             });
 
-            replayButton.addEventListener("click", resetGame);
+            renderLevel();
         })();
 
     </script>
