@@ -10,6 +10,19 @@
 
     <meta name="description" content="VIZOR — концепция автономных интеллектуальных очков для помощи незрячим и слабовидящим людям в городской среде.">
 
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem("vizor-theme");
+                if (savedTheme === "light") {
+                    document.documentElement.setAttribute("data-theme", "light");
+                }
+            } catch (error) {
+                // Если хранилище недоступно, сайт останется в тёмной теме.
+            }
+        })();
+    </script>
+
     <style>
         /* ОСНОВНЫЕ НАСТРОЙКИ */
 
@@ -185,6 +198,48 @@
             border: none;
             font-size: 27px;
             cursor: pointer;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 8px 13px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease,
+                        color 0.2s ease, transform 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-1px);
+            border-color: var(--blue);
+            background: rgba(0,122,255,0.12);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        .theme-toggle-icon {
+            font-size: 17px;
+            line-height: 1;
         }
 
         /* ПЕРВЫЙ ЭКРАН */
@@ -1106,6 +1161,194 @@
             text-decoration: underline;
         }
 
+
+        /* СВЕТЛАЯ ТЕМА VIZOR */
+        html[data-theme="light"] {
+            color-scheme: light;
+            --background: #F4F7FB;
+            --surface: #FFFFFF;
+            --surface-light: #EAF0F7;
+            --text: #17202B;
+            --muted: #647184;
+            --blue: #006FE6;
+            --border: rgba(20, 42, 68, 0.13);
+        }
+
+        html[data-theme="light"] body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        html[data-theme="light"] .header {
+            background: rgba(248,250,253,0.92);
+            border-bottom-color: var(--border);
+        }
+
+        html[data-theme="light"] .logo,
+        html[data-theme="light"] .footer-logo {
+            color: #17202B;
+        }
+
+        html[data-theme="light"] .nav-links a {
+            color: #435166;
+        }
+
+        html[data-theme="light"] .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        html[data-theme="light"] .menu-button {
+            color: #17202B;
+        }
+
+        html[data-theme="light"] .theme-toggle {
+            color: #17202B;
+            border-color: rgba(20,42,68,0.18);
+            background: rgba(255,255,255,0.8);
+        }
+
+        html[data-theme="light"] .hero {
+            background:
+                radial-gradient(circle at 75% 45%,
+                rgba(0,122,255,0.11), transparent 35%);
+        }
+
+        html[data-theme="light"] .hero h1 span {
+            color: #17202B;
+        }
+
+        html[data-theme="light"] .button-outline {
+            color: #17202B;
+            border-color: rgba(20,42,68,0.3);
+        }
+
+        html[data-theme="light"] .button-outline:hover {
+            background: #17202B;
+            color: #FFFFFF;
+            border-color: #17202B;
+        }
+
+        html[data-theme="light"] .problem-card p,
+        html[data-theme="light"] .tech-item p,
+        html[data-theme="light"] .social-box p {
+            color: #435166;
+        }
+
+        html[data-theme="light"] .solution,
+        html[data-theme="light"] .video-section,
+        html[data-theme="light"] .gallery,
+        html[data-theme="light"] .team {
+            background: #EAF0F7;
+        }
+
+        html[data-theme="light"] .problem-card,
+        html[data-theme="light"] .feature-card,
+        html[data-theme="light"] .tech-item,
+        html[data-theme="light"] .roadmap-item,
+        html[data-theme="light"] .team-card,
+        html[data-theme="light"] .contact-box {
+            background: #FFFFFF;
+            border-color: rgba(20,42,68,0.12);
+            box-shadow: 0 10px 28px rgba(28,55,85,0.045);
+        }
+
+        html[data-theme="light"] .video-wrapper {
+            background: #DDE6F0;
+            border-color: rgba(20,42,68,0.13);
+        }
+
+        html[data-theme="light"] .gallery-item {
+            background: linear-gradient(145deg, #FFFFFF, #F2F6FB);
+            border-color: rgba(20,42,68,0.12);
+            box-shadow: 0 14px 36px rgba(28,55,85,0.07);
+        }
+
+        html[data-theme="light"] .gallery-caption {
+            color: #17202B;
+        }
+
+        html[data-theme="light"] .gallery-caption span,
+        html[data-theme="light"] .video-fallback {
+            color: #647184;
+        }
+
+        html[data-theme="light"] .social-box {
+            background: linear-gradient(120deg,
+                rgba(0,122,255,0.10), rgba(0,122,255,0.025));
+            border-color: rgba(0,111,230,0.24);
+        }
+
+        html[data-theme="light"] .footer {
+            color: #647184;
+            border-top-color: var(--border);
+        }
+
+        html[data-theme="light"] .footer-contact:hover {
+            color: #17202B;
+        }
+
+        html[data-theme="light"] .nav-links {
+            background: #F8FAFD;
+        }
+
+        html[data-theme="light"] .vizor-crossing-section {
+            background:
+                radial-gradient(circle at 82% 18%, rgba(0,122,255,0.10), transparent 34%),
+                #EAF0F7;
+        }
+
+        html[data-theme="light"] .vizor-crossing-shell {
+            background: linear-gradient(145deg, #FFFFFF, #F2F6FB);
+            border-color: rgba(20,42,68,0.13);
+            box-shadow: 0 24px 70px rgba(28,55,85,0.10);
+        }
+
+        html[data-theme="light"] .vizor-crossing-topline {
+            color: #526176;
+        }
+
+        html[data-theme="light"] .vizor-crossing-hint {
+            color: #17202B;
+            background: rgba(0,122,255,0.07);
+        }
+
+        html[data-theme="light"] .vizor-crossing-instructions,
+        html[data-theme="light"] .vizor-crossing-disclaimer {
+            color: #647184;
+        }
+
+        html[data-theme="light"] .video-fallback a {
+            color: #006FE6;
+        }
+
+        @media (max-width: 768px) {
+            html[data-theme="light"] .nav-links {
+                background: #F8FAFD;
+                border-bottom-color: rgba(20,42,68,0.13);
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            body,
+            .header,
+            .solution,
+            .video-section,
+            .gallery,
+            .team,
+            .problem-card,
+            .feature-card,
+            .tech-item,
+            .roadmap-item,
+            .team-card,
+            .contact-box,
+            .vizor-crossing-shell,
+            .theme-toggle {
+                transition: background-color 0.25s ease, color 0.25s ease,
+                            border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+        }
+
+
 </style>
 </head>
 
@@ -1120,14 +1363,28 @@
                 <span>V</span>IZOR
             </a>
 
-            <button
-                class="menu-button"
-                id="menuButton"
-                aria-label="Открыть меню"
-                aria-expanded="false"
-            >
-                ☰
-            </button>
+            <div class="nav-actions">
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Включить светлую тему"
+                    title="Включить светлую тему"
+                >
+                    <span class="theme-toggle-icon" id="themeToggleIcon" aria-hidden="true">☼</span>
+                    <span id="themeToggleText">Светлая тема</span>
+                </button>
+
+                <button
+                    class="menu-button"
+                    id="menuButton"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    type="button"
+                >
+                    ☰
+                </button>
+            </div>
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="#problem">Проблема</a></li>
@@ -1907,6 +2164,49 @@
     <!-- МОБИЛЬНОЕ МЕНЮ -->
 
     <script>
+        // ПЕРЕКЛЮЧЕНИЕ СВЕТЛОЙ И ТЁМНОЙ ТЕМЫ
+        (function initVizorTheme() {
+            const themeButton = document.getElementById("themeToggle");
+            const themeIcon = document.getElementById("themeToggleIcon");
+            const themeText = document.getElementById("themeToggleText");
+            if (!themeButton || !themeIcon || !themeText) return;
+
+            function updateThemeButton() {
+                const isLight = document.documentElement.getAttribute("data-theme") === "light";
+                themeIcon.textContent = isLight ? "☾" : "☼";
+                themeText.textContent = isLight ? "Тёмная тема" : "Светлая тема";
+                themeButton.setAttribute(
+                    "aria-label",
+                    isLight ? "Включить тёмную тему" : "Включить светлую тему"
+                );
+                themeButton.setAttribute(
+                    "title",
+                    isLight ? "Включить тёмную тему" : "Включить светлую тему"
+                );
+            }
+
+            themeButton.addEventListener("click", function () {
+                const isLight = document.documentElement.getAttribute("data-theme") === "light";
+                const nextTheme = isLight ? "dark" : "light";
+
+                if (nextTheme === "light") {
+                    document.documentElement.setAttribute("data-theme", "light");
+                } else {
+                    document.documentElement.removeAttribute("data-theme");
+                }
+
+                try {
+                    localStorage.setItem("vizor-theme", nextTheme);
+                } catch (error) {
+                    // Переключение работает и без сохранения настройки.
+                }
+
+                updateThemeButton();
+            });
+
+            updateThemeButton();
+        })();
+
         const menuButton = document.getElementById("menuButton");
         const navLinks = document.getElementById("navLinks");
 
