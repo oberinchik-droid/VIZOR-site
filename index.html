@@ -445,22 +445,45 @@
             margin-top: 15px;
         }
 
-        /* VIZOR: БЕЗОПАСНЫЙ ПУТЬ — CANVAS GAME */
-
+        /* ИГРА «НАЙДИ ПЕРЕХОД» — технический чертёж */
         .vizor-crossing-section {
-            background:
-                radial-gradient(circle at 82% 18%, rgba(0,122,255,0.12), transparent 34%),
-                #0D0F12;
+            background: #0A192F;
+            color: #FFFFFF;
+            position: relative;
         }
 
         .vizor-crossing-shell {
-            width: min(100%, 760px);
+            width: min(100%, 900px);
             margin: 42px auto 0;
             padding: clamp(18px, 3.5vw, 32px);
-            border: 1px solid rgba(255,255,255,0.11);
-            border-radius: 22px;
-            background: linear-gradient(145deg, #171B22, #101216);
-            box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 4px;
+            background: #0A192F;
+            position: relative;
+        }
+
+        .vizor-crossing-shell::before,
+        .vizor-crossing-shell::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: rgba(255,255,255,0.65);
+            pointer-events: none;
+        }
+
+        .vizor-crossing-shell::before {
+            top: 8px;
+            left: 8px;
+            border-top: 1px solid;
+            border-left: 1px solid;
+        }
+
+        .vizor-crossing-shell::after {
+            right: 8px;
+            bottom: 8px;
+            border-right: 1px solid;
+            border-bottom: 1px solid;
         }
 
         .vizor-crossing-topline {
@@ -469,7 +492,7 @@
             align-items: center;
             gap: 12px;
             margin-bottom: 18px;
-            color: #AEB6C2;
+            color: rgba(255,255,255,0.65);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 1.3px;
@@ -477,137 +500,119 @@
         }
 
         .vizor-crossing-status {
-            color: #69B2FF;
+            color: #FFFFFF;
             letter-spacing: 0.4px;
         }
 
-        .vizor-crossing-canvas-wrap {
+        .crossing-game-title {
+            margin-bottom: 8px;
+            color: #FFFFFF;
+            font-size: clamp(22px, 4vw, 34px);
+            line-height: 1.2;
+            letter-spacing: 1.5px;
+        }
+
+        .crossing-game-subtitle {
+            margin-bottom: 24px;
+            color: rgba(255,255,255,0.72);
+            font-size: 16px;
+        }
+
+        .crossing-photo-wrap {
+            position: relative;
             width: 100%;
+            aspect-ratio: 16 / 9;
             overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 15px;
-            background: #101820;
+            border: 1px solid rgba(255,255,255,0.55);
+            background: #071326;
             line-height: 0;
         }
 
-        #gameCanvas {
+        .crossing-photo-wrap img {
             display: block;
             width: 100%;
-            max-width: 600px;
-            height: auto;
-            margin: 0 auto;
-            aspect-ratio: 3 / 2;
-            touch-action: none;
-            outline: none;
+            height: 100%;
+            min-height: 0;
+            max-height: none;
+            object-fit: cover;
+            /* Кадрирование выбранного фото: оставляем нижнюю часть с зеброй. */
+            object-position: center bottom;
+            border-radius: 0;
         }
 
-        #gameCanvas:focus-visible {
-            box-shadow: inset 0 0 0 3px #69B2FF;
+        /* ПРАВИЛЬНАЯ ЗОНА ДЛЯ ВЫБРАННОЙ ФОТОГРАФИИ PEXELS:
+           Фото вертикальное, показано в горизонтальном окне с кадрированием снизу.
+           Зебра находится в нижней части кадра; координаты указаны в процентах. */
+        .crossing-hit-area {
+            position: absolute;
+            left: 0%;
+            top: 64%;
+            width: 100%;
+            height: 36%;
+            z-index: 2;
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: crosshair;
         }
 
-        .vizor-crossing-controls {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
+        .crossing-hit-area:focus-visible {
+            outline: 2px dashed rgba(255,255,255,0.9);
+            outline-offset: 2px;
+        }
+
+        .crossing-feedback {
             margin-top: 18px;
-        }
-
-        .vizor-crossing-button {
-            min-width: 190px;
-            min-height: 54px;
-            padding: 14px 22px;
-            border: 1px solid #1687FF;
-            border-radius: 12px;
-            background: #007AFF;
+            padding: 18px 20px;
+            border: 1px solid rgba(255,255,255,0.45);
             color: #FFFFFF;
             font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .crossing-feedback.success {
+            border-color: #45D483;
+            color: #45D483;
+        }
+
+        .crossing-feedback.error {
+            border-color: #FF5B65;
+            color: #FF5B65;
+        }
+
+        .crossing-replay {
+            margin-top: 18px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 0;
+            background: transparent;
+            color: #FFFFFF;
+            font: inherit;
             font-weight: 700;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            touch-action: manipulation;
-            transition: transform 0.2s ease, background 0.2s ease,
-                        box-shadow 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease;
         }
 
-        .vizor-crossing-button:hover {
-            transform: translateY(-2px);
-            background: #0069DF;
-            box-shadow: 0 9px 24px rgba(0,122,255,0.22);
+        .crossing-replay:hover {
+            background: #FFFFFF;
+            color: #0A192F;
         }
 
-        .vizor-crossing-button:focus-visible {
-            outline: 3px solid #FFFFFF;
-            outline-offset: 3px;
-        }
-
-        .vizor-crossing-button[hidden] {
+        .crossing-replay[hidden],
+        .crossing-feedback[hidden],
+        .crossing-photo-wrap[hidden] {
             display: none !important;
         }
 
-        .vizor-crossing-hint {
-            min-height: 66px;
-            margin-top: 18px;
-            padding: 16px 18px;
-            border: 1px solid rgba(0,122,255,0.28);
-            border-radius: 12px;
-            background: rgba(0,122,255,0.08);
-            color: #FFFFFF;
-            font-size: 16px;
-            line-height: 1.55;
-            animation: vizorHintAppear 0.25s ease both;
-        }
-
-        .vizor-crossing-hint-label {
-            display: block;
-            margin-bottom: 5px;
-            color: #69B2FF;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .vizor-crossing-instructions {
-            margin: 14px 0 0;
-            color: #8F98A5;
-            font-size: 12px;
-            line-height: 1.6;
-            text-align: center;
-        }
-
-        .vizor-crossing-disclaimer {
-            margin: 12px 0 0;
-            color: #7F8997;
-            font-size: 11px;
-            line-height: 1.55;
-            text-align: center;
-        }
-
-        @keyframes vizorHintAppear {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         @media (max-width: 600px) {
-            .vizor-crossing-shell {
-                padding: 14px;
-                border-radius: 17px;
-            }
-
+            .vizor-crossing-shell { padding: 16px; }
             .vizor-crossing-topline {
                 align-items: flex-start;
                 flex-direction: column;
                 gap: 5px;
             }
-
-            .vizor-crossing-button {
-                width: 100%;
-                min-height: 58px;
-            }
-
-            .vizor-crossing-hint {
-                font-size: 15px;
-            }
+            .crossing-photo-wrap img { min-height: 0; }
         }
 
         /* МАТЕРИАЛЫ ПРОЕКТА */
@@ -1348,6 +1353,19 @@
             }
         }
 
+        /* Игровой блок всегда остаётся тёмно-синим, даже при включённой светлой теме сайта. */
+        html[data-theme="light"] .vizor-crossing-section,
+        html[data-theme="light"] .vizor-crossing-shell {
+            background: #0A192F;
+            color: #FFFFFF;
+            border-color: rgba(255,255,255,0.35);
+        }
+
+        html[data-theme="light"] .crossing-game-title,
+        html[data-theme="light"] .crossing-game-subtitle,
+        html[data-theme="light"] .vizor-crossing-topline {
+            color: #FFFFFF;
+        }
 
 </style>
 </head>
@@ -1689,61 +1707,52 @@
     </section>
 
 
-    <!-- VIZOR: ИНТЕРАКТИВНАЯ CANVAS-ИГРА -->
-
+    <!-- ИГРА «НАЙДИ ПЕРЕХОД» -->
     <section class="section vizor-crossing-section" id="game">
         <div class="container">
             <div class="section-label">05 / Интерактив</div>
 
-            <h2 class="section-title">VIZOR: Безопасный путь.</h2>
-
-            <p class="section-description">
-                Помогите персонажу пройти через дорогу, следя за движением машин
-                и текстовыми подсказками VIZOR.
-            </p>
-
             <div class="vizor-crossing-shell">
                 <div class="vizor-crossing-topline">
-                    <span>Игровая симуляция маршрута</span>
-                    <span class="vizor-crossing-status" id="vizorGameStatus">Ожидание старта</span>
+                    <span>VIZOR / Проверка распознавания</span>
+                    <span class="vizor-crossing-status" id="vizorGameStatus">Ожидание действия</span>
                 </div>
 
-                <div class="vizor-crossing-canvas-wrap">
-                    <canvas
-                        id="gameCanvas"
-                        width="600"
-                        height="400"
-                        tabindex="0"
-                        role="img"
-                        aria-label="Игровое поле: три полосы дороги, движущиеся автомобили, персонаж и дом-цель"
+                <h2 class="crossing-game-title">ПРОВЕРЬ СЕБЯ: НАЙДИ ПЕРЕХОД</h2>
+                <p class="crossing-game-subtitle">Сможешь быстрее, чем VIZOR?</p>
+
+                <div class="crossing-photo-wrap" id="crossingPhotoWrap">
+                    <!-- Скачайте выбранное фото Pexels, сохраните его как img/city-street.jpg.
+                         Страница фото: https://www.pexels.com/photo/street-zebra-crossing-8458061/ -->
+                    <img
+                        id="crossingStreetImage"
+                        src="img/city-street.jpg"
+                        alt="Городская улица с пешеходным переходом"
                     >
-                        Для игры требуется браузер с поддержкой HTML5 Canvas.
-                    </canvas>
+
+                    <!-- ПРОЗРАЧНАЯ ЗОНА КЛИКА.
+                         ЕЁ КООРДИНАТЫ НАСТРАИВАЮТСЯ В CSS:
+                         Для этой фотографии зона уже настроена: left: 0%; top: 64%; width: 100%; height: 36%. -->
+                    <div
+                        class="crossing-hit-area"
+                        id="crossingHitArea"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Выбрать область пешеходного перехода"
+                    ></div>
                 </div>
 
-                <div class="vizor-crossing-controls">
-                    <button class="vizor-crossing-button" id="vizorGameStart" type="button">
-                        Старт
-                    </button>
-                    <button class="vizor-crossing-button" id="vizorGameReplay" type="button" hidden>
-                        Пройти ещё раз
-                    </button>
+                <div class="crossing-feedback success" id="crossingSuccess" role="status" aria-live="polite" hidden>
+                    Отлично! VIZOR распознал это за 0.05 секунды. Без интернета. Без рук.
                 </div>
 
-                <div class="vizor-crossing-hint" id="vizorGameHint" role="status" aria-live="polite">
-                    <span class="vizor-crossing-hint-label">Голос VIZOR</span>
-                    Нажмите «Старт», чтобы начать путь.
+                <div class="crossing-feedback error" id="crossingError" role="alert" hidden>
+                    VIZOR видит лучше! Попробуй еще раз
                 </div>
 
-                <p class="vizor-crossing-instructions">
-                    ПК: стрелки ← → перемещают персонажа между полосами, ↑ делает шаг вперёд.
-                    Планшет: проведите пальцем в нужную сторону по игровому полю.
-                </p>
-
-                <p class="vizor-crossing-disclaimer">
-                    Это игровая демонстрация, а не инструкция по переходу реальной дороги.
-                    В реальной жизни соблюдайте сигналы светофора и правила дорожной безопасности.
-                </p>
+                <button class="crossing-replay" id="vizorGameReplay" type="button" hidden>
+                    Пройти еще раз
+                </button>
             </div>
         </div>
     </section>
@@ -2262,405 +2271,77 @@
             });
         }
 
-        // VIZOR: БЕЗОПАСНЫЙ ПУТЬ — отдельная Canvas-игра в собственной области видимости
-        (function initVizorCrossingGame() {
-            const canvas = document.getElementById("gameCanvas");
-            if (!canvas) return;
-
-            const ctx = canvas.getContext("2d");
-            const startButton = document.getElementById("vizorGameStart");
+        // VIZOR: игра «Найди переход»
+        (function initFindTheCrossingGame() {
+            const photoWrap = document.getElementById("crossingPhotoWrap");
+            const hitArea = document.getElementById("crossingHitArea");
+            const successMessage = document.getElementById("crossingSuccess");
+            const errorMessage = document.getElementById("crossingError");
             const replayButton = document.getElementById("vizorGameReplay");
-            const hintPanel = document.getElementById("vizorGameHint");
             const statusLabel = document.getElementById("vizorGameStatus");
 
-            const WIDTH = 600;
-            const HEIGHT = 400;
-            const HOUSE_BOTTOM = 58;
-            const ROAD_TOP = 58;
-            const ROAD_BOTTOM = 326;
-            const SIDEWALK_TOP = 326;
-            const LANE_WIDTH = WIDTH / 3;
-            const LANE_CENTERS = [100, 300, 500];
-            const PLAYER_START_Y = 370;
-            const PLAYER_STEP = 38;
-            const PLAYER_RADIUS = 13;
-            const CAR_WIDTH = 76;
-            const CAR_HEIGHT = 34;
-            const CAR_COLORS = ["#9AA4B2", "#D84A4A", "#66788C", "#B6BEC8"];
-
-            let player;
-            let cars = [];
-            let running = false;
-            let finished = false;
-            let animationFrame = null;
-            let lastTime = 0;
-            let spawnTimer = 0;
-            let lastHint = "";
-            let touchStart = null;
-
-            function setHint(message) {
-                if (message === lastHint) return;
-                lastHint = message;
-                hintPanel.innerHTML =
-                    '<span class="vizor-crossing-hint-label">Голос VIZOR</span>' +
-                    message;
+            if (!photoWrap || !hitArea || !successMessage || !errorMessage || !replayButton) {
+                return;
             }
 
-            function resetState() {
-                player = { lane: 1, x: LANE_CENTERS[1], y: PLAYER_START_Y };
-                cars = [];
-                spawnTimer = 0;
-                lastTime = 0;
-                finished = false;
-                lastHint = "";
-            }
+            let errorTimer = null;
+            let completed = false;
 
-            function drawHouse() {
-                ctx.fillStyle = "#101D2B";
-                ctx.fillRect(0, 0, WIDTH, HOUSE_BOTTOM);
-
-                ctx.fillStyle = "#182B40";
-                ctx.fillRect(235, 13, 130, 39);
-
-                ctx.fillStyle = "#69B2FF";
-                ctx.beginPath();
-                ctx.moveTo(222, 17);
-                ctx.lineTo(300, 0);
-                ctx.lineTo(378, 17);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.fillStyle = "#DCEBFA";
-                ctx.fillRect(286, 28, 28, 24);
-
-                ctx.fillStyle = "#FFFFFF";
-                ctx.font = "700 12px Arial, sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillText("ДОМ", 300, 12);
-            }
-
-            function drawRoad() {
-                ctx.fillStyle = "#20252D";
-                ctx.fillRect(0, ROAD_TOP, WIDTH, ROAD_BOTTOM - ROAD_TOP);
-
-                ctx.strokeStyle = "rgba(255,255,255,0.55)";
-                ctx.lineWidth = 3;
-                ctx.setLineDash([17, 15]);
-
-                [LANE_WIDTH, LANE_WIDTH * 2].forEach(function(x) {
-                    ctx.beginPath();
-                    ctx.moveTo(x, ROAD_TOP + 8);
-                    ctx.lineTo(x, ROAD_BOTTOM - 8);
-                    ctx.stroke();
-                });
-
-                ctx.setLineDash([]);
-
-                ctx.fillStyle = "#303943";
-                ctx.fillRect(0, SIDEWALK_TOP, WIDTH, HEIGHT - SIDEWALK_TOP);
-
-                ctx.strokeStyle = "#7F8B99";
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(0, SIDEWALK_TOP);
-                ctx.lineTo(WIDTH, SIDEWALK_TOP);
-                ctx.stroke();
-
-                ctx.fillStyle = "rgba(255,255,255,0.18)";
-                for (let x = 20; x < WIDTH; x += 60) {
-                    ctx.fillRect(x, SIDEWALK_TOP + 21, 28, 3);
+            function hideError() {
+                errorMessage.hidden = true;
+                if (errorTimer !== null) {
+                    clearTimeout(errorTimer);
+                    errorTimer = null;
                 }
             }
 
-            function drawCar(car) {
-                const x = LANE_CENTERS[car.lane] - CAR_WIDTH / 2;
+            function handleWrongAnswer() {
+                if (completed) return;
 
-                ctx.fillStyle = "rgba(0,0,0,0.28)";
-                ctx.fillRect(x + 4, car.y + 5, CAR_WIDTH, CAR_HEIGHT);
-
-                ctx.fillStyle = car.color;
-                ctx.fillRect(x, car.y, CAR_WIDTH, CAR_HEIGHT);
-
-                ctx.fillStyle = "#1A2028";
-                ctx.fillRect(x + 12, car.y + 5, 18, 10);
-                ctx.fillRect(x + 46, car.y + 5, 18, 10);
-
-                ctx.fillStyle = "#F5D98B";
-                ctx.fillRect(x + 2, car.y + 23, 7, 6);
-                ctx.fillRect(x + CAR_WIDTH - 9, car.y + 23, 7, 6);
-
-                ctx.fillStyle = "#111820";
-                ctx.fillRect(x + 10, car.y - 2, 13, 4);
-                ctx.fillRect(x + CAR_WIDTH - 23, car.y - 2, 13, 4);
-                ctx.fillRect(x + 10, car.y + CAR_HEIGHT - 2, 13, 4);
-                ctx.fillRect(x + CAR_WIDTH - 23, car.y + CAR_HEIGHT - 2, 13, 4);
+                errorMessage.hidden = false;
+                errorTimer = window.setTimeout(function() {
+                    errorMessage.hidden = true;
+                    errorTimer = null;
+                }, 2000);
             }
 
-            function drawPlayer() {
-                ctx.save();
-                ctx.shadowColor = "rgba(0,122,255,0.65)";
-                ctx.shadowBlur = 14;
+            function handleCorrectAnswer() {
+                if (completed) return;
 
-                ctx.fillStyle = "#007AFF";
-                ctx.beginPath();
-                ctx.arc(player.x, player.y, PLAYER_RADIUS, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.shadowBlur = 0;
-                ctx.strokeStyle = "#FFFFFF";
-                ctx.lineWidth = 3;
-                ctx.stroke();
-
-                ctx.fillStyle = "#FFFFFF";
-                ctx.beginPath();
-                ctx.arc(player.x - 4, player.y - 1, 2, 0, Math.PI * 2);
-                ctx.arc(player.x + 4, player.y - 1, 2, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            function drawScene(overlayText) {
-                ctx.clearRect(0, 0, WIDTH, HEIGHT);
-                ctx.fillStyle = "#111820";
-                ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-                drawHouse();
-                drawRoad();
-
-                cars.forEach(drawCar);
-                drawPlayer();
-
-                if (!running && !finished) {
-                    ctx.fillStyle = "rgba(5,9,15,0.60)";
-                    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-                    ctx.fillStyle = "#FFFFFF";
-                    ctx.font = "700 22px Arial, sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.fillText("VIZOR: БЕЗОПАСНЫЙ ПУТЬ", WIDTH / 2, 205);
-                    ctx.font = "15px Arial, sans-serif";
-                    ctx.fillStyle = "#B8C6D8";
-                    ctx.fillText("Нажмите «Старт», чтобы начать", WIDTH / 2, 235);
-                }
-
-                if (overlayText) {
-                    ctx.fillStyle = "rgba(5,9,15,0.78)";
-                    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-                    ctx.fillStyle = "#FFFFFF";
-                    ctx.textAlign = "center";
-                    ctx.font = "700 27px Arial, sans-serif";
-                    ctx.fillText(overlayText, WIDTH / 2, 190);
-                }
-            }
-
-            function spawnCar() {
-                const lane = Math.floor(Math.random() * 3);
-                const laneHasCarNearTop = cars.some(function(car) {
-                    return car.lane === lane && car.y < ROAD_TOP + 90;
-                });
-
-                if (laneHasCarNearTop) return;
-
-                cars.push({
-                    lane: lane,
-                    y: ROAD_TOP - CAR_HEIGHT - 3,
-                    speed: 1 + Math.random() * 2,
-                    color: CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)]
-                });
-            }
-
-            function updateHint() {
-                const nearestCar = cars
-                    .filter(function(car) { return car.lane === player.lane; })
-                    .sort(function(a, b) {
-                        return Math.abs(a.y - player.y) - Math.abs(b.y - player.y);
-                    })[0];
-
-                if (nearestCar && Math.abs(nearestCar.y - player.y) < 125) {
-                    setHint("Внимание, машина! Подождите и выберите свободную полосу.");
-                } else if (nearestCar && nearestCar.y < player.y) {
-                    setHint("Машина впереди. Будьте внимательны.");
-                } else {
-                    setHint("Путь свободен. Можно двигаться дальше.");
-                }
-            }
-
-            function hasCollision() {
-                return cars.some(function(car) {
-                    if (car.lane !== player.lane) return false;
-                    const carCenterY = car.y + CAR_HEIGHT / 2;
-                    return Math.abs(carCenterY - player.y) < (CAR_HEIGHT / 2 + PLAYER_RADIUS - 2);
-                });
-            }
-
-            function endGame(won) {
-                running = false;
-                finished = true;
-
-                if (animationFrame !== null) {
-                    cancelAnimationFrame(animationFrame);
-                    animationFrame = null;
-                }
-
-                if (won) {
-                    statusLabel.textContent = "Вы дома";
-                    setHint("Вы дома! VIZOR помог вам безопасно добраться.");
-                    drawScene("ВЫ ДОМА!");
-                } else {
-                    statusLabel.textContent = "Игра завершена";
-                    setHint("Авария! VIZOR предупреждает: будьте внимательны.");
-                    drawScene("АВАРИЯ!");
-                }
-
-                startButton.hidden = true;
+                completed = true;
+                hideError();
+                photoWrap.hidden = true;
+                successMessage.hidden = false;
                 replayButton.hidden = false;
-                replayButton.textContent = won ? "Пройти ещё раз" : "Попробовать снова";
+                statusLabel.textContent = "Распознавание завершено";
             }
 
-            function update(deltaScale) {
-                spawnTimer += deltaScale;
-                if (spawnTimer >= 42) {
-                    spawnTimer = 0;
-                    spawnCar();
-                }
-
-                cars.forEach(function(car) {
-                    car.y += car.speed * deltaScale;
-                });
-
-                cars = cars.filter(function(car) {
-                    return car.y < HEIGHT + CAR_HEIGHT;
-                });
-
-                if (hasCollision()) {
-                    endGame(false);
-                    return;
-                }
-
-                if (player.y <= HOUSE_BOTTOM + 17) {
-                    endGame(true);
-                    return;
-                }
-
-                updateHint();
-            }
-
-            function gameLoop(timestamp) {
-                if (!running) return;
-
-                if (!lastTime) lastTime = timestamp;
-                const deltaScale = Math.min((timestamp - lastTime) / 16.67, 2.5);
-                lastTime = timestamp;
-
-                update(deltaScale);
-                if (running) {
-                    drawScene("");
-                    animationFrame = requestAnimationFrame(gameLoop);
-                }
-            }
-
-            function movePlayer(direction) {
-                if (!running || finished) return;
-
-                if (direction === "left" && player.lane > 0) {
-                    player.lane -= 1;
-                    player.x = LANE_CENTERS[player.lane];
-                } else if (direction === "right" && player.lane < 2) {
-                    player.lane += 1;
-                    player.x = LANE_CENTERS[player.lane];
-                } else if (direction === "up") {
-                    player.y -= PLAYER_STEP;
-                }
-
-                if (hasCollision()) {
-                    endGame(false);
-                    return;
-                }
-
-                if (player.y <= HOUSE_BOTTOM + 17) {
-                    endGame(true);
-                    return;
-                }
-
-                updateHint();
-                drawScene("");
-            }
-
-            function startGame() {
-                if (animationFrame !== null) {
-                    cancelAnimationFrame(animationFrame);
-                }
-
-                resetState();
-                running = true;
-                finished = false;
-                statusLabel.textContent = "Маршрут начат";
-                startButton.hidden = true;
+            function resetGame() {
+                completed = false;
+                hideError();
+                photoWrap.hidden = false;
+                successMessage.hidden = true;
                 replayButton.hidden = true;
-                setHint("VIZOR активирован. Следите за подсказками и движением машин.");
-                drawScene("");
-                canvas.focus();
-                animationFrame = requestAnimationFrame(gameLoop);
+                statusLabel.textContent = "Ожидание действия";
             }
 
-            function handleKeydown(event) {
-                const keyMap = {
-                    ArrowLeft: "left",
-                    ArrowRight: "right",
-                    ArrowUp: "up"
-                };
+            hitArea.addEventListener("click", handleCorrectAnswer);
 
-                const direction = keyMap[event.key];
-                if (!direction || !running) return;
-
-                event.preventDefault();
-                movePlayer(direction);
-            }
-
-            function handleTouchStart(event) {
-                if (!running || !event.changedTouches.length) return;
-                const touch = event.changedTouches[0];
-                touchStart = { x: touch.clientX, y: touch.clientY };
-            }
-
-            function handleTouchMove(event) {
-                if (touchStart && event.cancelable) {
+            hitArea.addEventListener("keydown", function(event) {
+                if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
+                    handleCorrectAnswer();
                 }
-            }
+            });
 
-            function handleTouchEnd(event) {
-                if (!touchStart || !event.changedTouches.length || !running) {
-                    touchStart = null;
-                    return;
+            // Любой клик по фотографии вне прозрачной правильной зоны считается ошибкой.
+            photoWrap.addEventListener("click", function(event) {
+                if (event.target !== hitArea && !completed) {
+                    handleWrongAnswer();
                 }
+            });
 
-                const touch = event.changedTouches[0];
-                const deltaX = touch.clientX - touchStart.x;
-                const deltaY = touch.clientY - touchStart.y;
-                touchStart = null;
-
-                const threshold = 28;
-                if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < threshold) return;
-
-                if (Math.abs(deltaX) > Math.abs(deltaY)) {
-                    movePlayer(deltaX < 0 ? "left" : "right");
-                } else if (deltaY < 0) {
-                    movePlayer("up");
-                }
-            }
-
-            startButton.addEventListener("click", startGame);
-            replayButton.addEventListener("click", startGame);
-            canvas.addEventListener("keydown", handleKeydown);
-            canvas.addEventListener("touchstart", handleTouchStart, { passive: true });
-            canvas.addEventListener("touchmove", handleTouchMove, { passive: false });
-            canvas.addEventListener("touchend", handleTouchEnd, { passive: true });
-            canvas.addEventListener("touchcancel", function() {
-                touchStart = null;
-            }, { passive: true });
-
-            resetState();
-            drawScene("");
+            replayButton.addEventListener("click", resetGame);
         })();
 
     </script>
