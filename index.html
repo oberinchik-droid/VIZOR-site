@@ -657,6 +657,45 @@
             transform: scale(1.025);
         }
 
+        /* Кейс — отдельная широкая карточка, без растягивания изображения */
+        .gallery-case-item {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+            align-items: center;
+            gap: 24px;
+        }
+
+        .gallery-case-item a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-case-item img {
+            width: 100%;
+            max-width: 780px;
+            max-height: 350px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        .gallery-case-item .gallery-caption {
+            min-height: 0;
+            padding: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .gallery-case-item {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .gallery-case-item .gallery-caption {
+                padding: 14px 6px 7px;
+            }
+        }
+
         .gallery-caption {
             min-height: 92px;
             padding: 17px 9px 9px;
@@ -1943,32 +1982,16 @@
                     </div>
                 </div>
 
-                <div class="gallery-item">
-                    <a href="img/glasses-scheme.jpg" target="_blank">
-                        <img
-                            loading="lazy" src="img/glasses-scheme.jpg"
-                            alt="Схема конструкции VIZOR"
-                        >
-                    </a>
-                    <div class="gallery-caption">
-                        Схема конструкции
-                        <span>Общий визуальный эскиз конструкции очков.</span>
-                    </div>
-                </div>
-
-
-                </div>
-
-                <div class="gallery-item">
+                <div class="gallery-item gallery-case-item">
                     <a href="img/charging-case.jpg" target="_blank">
                         <img
                             loading="lazy" src="img/charging-case.jpg"
-                            alt="Концепция зарядного кейса"
+                            alt="Внешний вид зарядного кейса VIZOR"
                         >
                     </a>
                     <div class="gallery-caption">
                         Зарядный кейс
-                        <span>Концепция хранения и подзарядки очков между использованиями.</span>
+                        <span>Внешняя концепция футляра для хранения и подзарядки очков.</span>
                     </div>
                 </div>
 
