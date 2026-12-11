@@ -701,6 +701,100 @@
             }
         }
 
+        /* КОМПОНЕНТЫ VIZOR */
+        .components-section {
+            background: var(--background);
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 45px;
+            align-items: stretch;
+        }
+
+        .component-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(28,32,39,0.92), rgba(15,17,21,0.96));
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        [data-theme="light"] .component-card {
+            background: var(--surface);
+        }
+
+        .component-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,122,255,0.5);
+            box-shadow: 0 16px 38px rgba(0,122,255,0.09);
+        }
+
+        .component-photo {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(255,255,255,0.025);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .component-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .component-content {
+            padding: 22px;
+        }
+
+        .component-number {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+        }
+
+        .component-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .component-content p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        @media (max-width: 900px) {
+            .components-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .components-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                margin-top: 30px;
+            }
+
+            .component-photo {
+                height: 210px;
+            }
+
+            .component-content {
+                padding: 19px;
+            }
+        }
+
         /* ДОРОЖНАЯ КАРТА */
 
         .roadmap {
@@ -1402,6 +1496,8 @@
                 <li><a href="#technology">Технологии</a></li>
                 <li><a href="#game">Мини-игра</a></li>
                 <li><a href="#materials">Материалы</a></li>
+                <li><a href="#gallery">Внешний вид</a></li>
+                <li><a href="#components">Что внутри</a></li>
                 <li><a href="#roadmap">Разработка</a></li>
                 <li><a href="#team">Команда</a></li>
                 <li><a href="#contacts">Контакты</a></li>
@@ -1801,9 +1897,9 @@
             </h2>
 
             <p class="section-description">
-                Как может выглядеть VIZOR: от внешней формы оправы
-                до предполагаемого размещения электронных компонентов.
-                Это визуальные материалы концепции, а не готовый прототип.
+                Внешний вид очков VIZOR, форма оправы и концепция
+                зарядного кейса. Это визуальные материалы проекта,
+                а не готовый прототип.
             </p>
 
             <div class="gallery-grid">
@@ -1830,7 +1926,7 @@
                     </a>
                     <div class="gallery-caption">
                         Конструкция оправы
-                        <span>Боковой профиль и предполагаемое размещение модулей в дужках.</span>
+                        <span>Боковой профиль и особенности формы оправы.</span>
                     </div>
                 </div>
 
@@ -1856,21 +1952,11 @@
                     </a>
                     <div class="gallery-caption">
                         Схема конструкции
-                        <span>Предварительная компоновка корпуса и внутренних элементов.</span>
+                        <span>Общий визуальный эскиз конструкции очков.</span>
                     </div>
                 </div>
 
-                <div class="gallery-item">
-                    <a href="img/electronics.jpg" target="_blank">
-                        <img
-                            loading="lazy" src="img/electronics.jpg"
-                            alt="Предполагаемое расположение электронных компонентов"
-                        >
-                    </a>
-                    <div class="gallery-caption">
-                        Электронные компоненты
-                        <span>Вариант размещения камеры, вычислительных модулей и питания.</span>
-                    </div>
+
                 </div>
 
                 <div class="gallery-item">
@@ -1886,6 +1972,67 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </section>
+
+
+    <!-- КОМПОНЕНТЫ VIZOR -->
+
+    <section class="section components-section" id="components">
+        <div class="container">
+            <div class="section-label">08 / Устройство</div>
+            <h2 class="section-title">Что внутри VIZOR?</h2>
+            <p class="section-description">
+                Пять основных элементов, которые обеспечивают распознавание,
+                обработку информации, звуковую обратную связь и автономную работу устройства.
+            </p>
+
+            <div class="components-grid">
+                <article class="component-card">
+                    <div class="component-photo"><img src="img/grove-vision-ai.jpg" alt="Модуль Grove Vision AI" loading="lazy"></div>
+                    <div class="component-content">
+                        <div class="component-number">01 / ГЛАЗА СИСТЕМЫ</div>
+                        <h3>Grove Vision AI</h3>
+                        <p>Распознаёт объекты и цвета светофора непосредственно на плате, без подключения к интернету. Передаёт цифровой результат распознавания и уровень уверенности. Модуль только наблюдает и передаёт данные — он не включает устройства и не воспроизводит звук.</p>
+                    </div>
+                </article>
+
+                <article class="component-card">
+                    <div class="component-photo"><img src="img/arduino-nano.jpg" alt="Плата Arduino Nano" loading="lazy"></div>
+                    <div class="component-content">
+                        <div class="component-number">02 / МОЗГ И РУКИ</div>
+                        <h3>Arduino Nano</h3>
+                        <p>Получает результаты распознавания от камеры и определяет, какое действие выполнить. Логика «увидел X — сделай Y» задаётся в программе платы, поэтому система может работать автономно.</p>
+                    </div>
+                </article>
+
+                <article class="component-card">
+                    <div class="component-photo"><img src="img/speaker.jpg" alt="Компактный динамик" loading="lazy"></div>
+                    <div class="component-content">
+                        <div class="component-number">03 / ГОЛОС СИСТЕМЫ</div>
+                        <h3>Динамик</h3>
+                        <p>Передаёт звуковые сигналы: короткие сигналы, предупреждения и подтверждения нажатия кнопок.</p>
+                    </div>
+                </article>
+
+                <article class="component-card">
+                    <div class="component-photo"><img src="img/battery.jpg" alt="Аккумулятор устройства" loading="lazy"></div>
+                    <div class="component-content">
+                        <div class="component-number">04 / ПИТАНИЕ</div>
+                        <h3>Аккумулятор</h3>
+                        <p>Обеспечивает питание компонентов и позволяет использовать VIZOR автономно, без постоянного подключения к сети.</p>
+                    </div>
+                </article>
+
+                <article class="component-card">
+                    <div class="component-photo"><img src="img/buttons.jpg" alt="Кнопки управления" loading="lazy"></div>
+                    <div class="component-content">
+                        <div class="component-number">05 / РУЧНОЕ УПРАВЛЕНИЕ</div>
+                        <h3>Кнопки</h3>
+                        <p>Позволяют включать устройство, выполнять сброс и переключать режимы работы.</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
