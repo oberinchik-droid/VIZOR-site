@@ -201,18 +201,90 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 27px;
+            gap: 22px;
             list-style: none;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        .nav-links a {
+        .nav-links > li {
+            position: relative;
+        }
+
+        .nav-links a,
+        .nav-dropdown-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 0;
             color: #D0D0D0;
-            font-size: 14px;
-            transition: 0.2s;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            transition: color 0.2s;
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover,
+        .nav-dropdown-button:hover,
+        .nav-dropdown.open > .nav-dropdown-button {
             color: var(--blue);
+        }
+
+        .nav-chevron {
+            width: 7px;
+            height: 7px;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            transition: transform 0.2s ease;
+        }
+
+        .nav-dropdown.open .nav-chevron {
+            transform: rotate(225deg) translate(-1px, -1px);
+        }
+
+        .nav-submenu {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            min-width: 205px;
+            padding: 9px;
+            list-style: none;
+            background: rgba(18, 20, 24, 0.98);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 13px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.32);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+            z-index: 1100;
+        }
+
+        .nav-dropdown.open .nav-submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .nav-submenu li + li {
+            margin-top: 2px;
+        }
+
+        .nav-submenu a {
+            display: flex;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .nav-submenu a:hover {
+            background: rgba(0,122,255,0.12);
         }
 
         .menu-button {
@@ -1088,17 +1160,59 @@
                 top: 75px;
                 left: 0;
                 width: 100%;
-                padding: 25px 5%;
+                padding: 18px 5% 24px;
                 background: #111;
                 border-bottom: 1px solid var(--border);
                 display: none;
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 20px;
+                align-items: stretch;
+                gap: 5px;
+                white-space: normal;
             }
 
             .nav-links.active {
                 display: flex;
+            }
+
+            .nav-links > li > a,
+            .nav-dropdown-button {
+                width: 100%;
+                min-height: 42px;
+                justify-content: space-between;
+                padding: 9px 2px;
+                font-size: 15px;
+                text-align: left;
+            }
+
+            .nav-dropdown {
+                width: 100%;
+            }
+
+            .nav-submenu {
+                position: static;
+                display: none;
+                min-width: 0;
+                margin: 2px 0 8px;
+                padding: 5px 0 5px 13px;
+                border: 0;
+                border-left: 1px solid rgba(0,122,255,0.45);
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition: none;
+            }
+
+            .nav-dropdown.open .nav-submenu {
+                display: block;
+            }
+
+            .nav-submenu a {
+                min-height: 38px;
+                padding: 8px 12px;
+                font-size: 14px;
             }
 
             .menu-button {
@@ -1268,6 +1382,30 @@
             color: var(--blue);
         }
 
+        html[data-theme="light"] .nav-dropdown-button {
+            color: #435166;
+        }
+
+        html[data-theme="light"] .nav-dropdown-button:hover,
+        html[data-theme="light"] .nav-dropdown.open > .nav-dropdown-button {
+            color: var(--blue);
+        }
+
+        html[data-theme="light"] .nav-submenu {
+            background: rgba(248,250,253,0.99);
+            border-color: rgba(20,42,68,0.13);
+            box-shadow: 0 18px 45px rgba(28,55,85,0.14);
+        }
+
+        html[data-theme="light"] .nav-submenu a {
+            color: #435166;
+        }
+
+        html[data-theme="light"] .nav-submenu a:hover {
+            color: var(--blue);
+            background: rgba(0,122,255,0.08);
+        }
+
         html[data-theme="light"] .menu-button {
             color: #17202B;
         }
@@ -1396,6 +1534,12 @@
             html[data-theme="light"] .nav-links {
                 background: #F8FAFD;
                 border-bottom-color: rgba(20,42,68,0.13);
+            }
+
+            html[data-theme="light"] .nav-submenu {
+                background: transparent;
+                border-left-color: rgba(0,111,230,0.35);
+                box-shadow: none;
             }
         }
 
@@ -1535,13 +1679,21 @@
                 <li><a href="#problem">Проблема</a></li>
                 <li><a href="#solution">Решение</a></li>
                 <li><a href="#technology">Технологии</a></li>
-                <li><a href="#game">Мини-игра</a></li>
                 <li><a href="#materials">Материалы</a></li>
-                <li><a href="#gallery">Внешний вид</a></li>
-                <li><a href="#components">Что внутри</a></li>
-                <li><a href="#roadmap">Разработка</a></li>
-                <li><a href="#team">Команда</a></li>
-                <li><a href="#contacts">Контакты</a></li>
+                <li class="nav-dropdown" id="navDropdown">
+                    <button class="nav-dropdown-button" id="navDropdownButton"
+                            type="button" aria-expanded="false" aria-controls="navSubmenu">
+                        Дополнительно <span class="nav-chevron" aria-hidden="true"></span>
+                    </button>
+                    <ul class="nav-submenu" id="navSubmenu">
+                        <li><a href="#game">Интерактивная игра</a></li>
+                        <li><a href="#gallery">Внешний вид</a></li>
+                        <li><a href="#components">Компоненты</a></li>
+                        <li><a href="#roadmap">Этапы разработки</a></li>
+                        <li><a href="#team">Команда проекта</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </li>
             </ul>
 
         </div>
@@ -2361,22 +2513,53 @@
 
         const menuButton = document.getElementById("menuButton");
         const navLinks = document.getElementById("navLinks");
+        const navDropdown = document.getElementById("navDropdown");
+        const navDropdownButton = document.getElementById("navDropdownButton");
 
         menuButton.addEventListener("click", function () {
             const isOpen = navLinks.classList.toggle("active");
-
             menuButton.setAttribute("aria-expanded", isOpen);
+            menuButton.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
             menuButton.textContent = isOpen ? "×" : "☰";
         });
 
-        // Закрываем меню после перехода к разделу
+        navDropdownButton.addEventListener("click", function () {
+            const isOpen = navDropdown.classList.toggle("open");
+            navDropdownButton.setAttribute("aria-expanded", isOpen);
+        });
 
+        function closeNavigation() {
+            navLinks.classList.remove("active");
+            navDropdown.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Открыть меню");
+            menuButton.textContent = "☰";
+            navDropdownButton.setAttribute("aria-expanded", "false");
+        }
+
+        // После выбора раздела закрываем и основное меню, и выпадающий список.
         document.querySelectorAll(".nav-links a").forEach(function(link) {
-            link.addEventListener("click", function() {
+            link.addEventListener("click", closeNavigation);
+        });
+
+        document.addEventListener("click", function(event) {
+            if (!navDropdown.contains(event.target)) {
+                navDropdown.classList.remove("open");
+                navDropdownButton.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") closeNavigation();
+        });
+
+        window.addEventListener("resize", function() {
+            if (window.innerWidth > 768) {
                 navLinks.classList.remove("active");
                 menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Открыть меню");
                 menuButton.textContent = "☰";
-            });
+            }
         });
 
         // Плавное появление блоков при прокрутке страницы
